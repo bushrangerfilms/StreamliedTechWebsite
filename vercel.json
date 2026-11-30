@@ -1,4 +1,5 @@
 {
+  "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
     {
@@ -119,9 +120,7 @@
       "source": "/products",
       "destination": "/our-work",
       "statusCode": 301
-    }
-  ],
-  "rewrites": [
+    },
     {
       "source": "/",
       "has": [
@@ -131,7 +130,15 @@
           "value": "GB"
         }
       ],
-      "destination": "/_m/gbp/index.html"
+      "missing": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|ChatGPT-User|Claude-User|Perplexity-User).*"
+        }
+      ],
+      "destination": "/uk",
+      "permanent": false
     },
     {
       "source": "/:page(how-it-works|our-work|about|contact|industries|pricing|faq|reviews|window-and-door-software|pest-control-app|engineering-firm-software|laboratory-sample-collection-app|privacy|terms)",
@@ -142,18 +149,15 @@
           "value": "GB"
         }
       ],
-      "destination": "/_m/gbp/:page.html"
-    },
-    {
-      "source": "/((?!api/|_vercel/|llms\\.txt$|agents\\.md$).*)",
-      "has": [
+      "missing": [
         {
           "type": "header",
-          "key": "x-vercel-ip-country",
-          "value": "GB"
+          "key": "user-agent",
+          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|ChatGPT-User|Claude-User|Perplexity-User).*"
         }
       ],
-      "destination": "/_m/gbp/index.html"
+      "destination": "/uk/:page",
+      "permanent": false
     },
     {
       "source": "/",
@@ -164,7 +168,15 @@
           "value": "US"
         }
       ],
-      "destination": "/_m/usd/index.html"
+      "missing": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|ChatGPT-User|Claude-User|Perplexity-User).*"
+        }
+      ],
+      "destination": "/us",
+      "permanent": false
     },
     {
       "source": "/:page(how-it-works|our-work|about|contact|industries|pricing|faq|reviews|window-and-door-software|pest-control-app|engineering-firm-software|laboratory-sample-collection-app|privacy|terms)",
@@ -175,18 +187,15 @@
           "value": "US"
         }
       ],
-      "destination": "/_m/usd/:page.html"
-    },
-    {
-      "source": "/((?!api/|_vercel/|llms\\.txt$|agents\\.md$).*)",
-      "has": [
+      "missing": [
         {
           "type": "header",
-          "key": "x-vercel-ip-country",
-          "value": "US"
+          "key": "user-agent",
+          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|ChatGPT-User|Claude-User|Perplexity-User).*"
         }
       ],
-      "destination": "/_m/usd/index.html"
+      "destination": "/us/:page",
+      "permanent": false
     },
     {
       "source": "/",
@@ -197,7 +206,15 @@
           "value": "AU"
         }
       ],
-      "destination": "/_m/aud/index.html"
+      "missing": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|ChatGPT-User|Claude-User|Perplexity-User).*"
+        }
+      ],
+      "destination": "/aus",
+      "permanent": false
     },
     {
       "source": "/:page(how-it-works|our-work|about|contact|industries|pricing|faq|reviews|window-and-door-software|pest-control-app|engineering-firm-software|laboratory-sample-collection-app|privacy|terms)",
@@ -208,51 +225,15 @@
           "value": "AU"
         }
       ],
-      "destination": "/_m/aud/:page.html"
-    },
-    {
-      "source": "/((?!api/|_vercel/|llms\\.txt$|agents\\.md$).*)",
-      "has": [
+      "missing": [
         {
           "type": "header",
-          "key": "x-vercel-ip-country",
-          "value": "AU"
+          "key": "user-agent",
+          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|ChatGPT-User|Claude-User|Perplexity-User).*"
         }
       ],
-      "destination": "/_m/aud/index.html"
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "header",
-          "key": "x-vercel-ip-country",
-          "value": "(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE)"
-        }
-      ],
-      "destination": "/_m/eur-vat/index.html"
-    },
-    {
-      "source": "/:page(how-it-works|our-work|about|contact|industries|pricing|faq|reviews|window-and-door-software|pest-control-app|engineering-firm-software|laboratory-sample-collection-app|privacy|terms)",
-      "has": [
-        {
-          "type": "header",
-          "key": "x-vercel-ip-country",
-          "value": "(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE)"
-        }
-      ],
-      "destination": "/_m/eur-vat/:page.html"
-    },
-    {
-      "source": "/((?!api/|_vercel/|llms\\.txt$|agents\\.md$).*)",
-      "has": [
-        {
-          "type": "header",
-          "key": "x-vercel-ip-country",
-          "value": "(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE)"
-        }
-      ],
-      "destination": "/_m/eur-vat/index.html"
+      "destination": "/aus/:page",
+      "permanent": false
     },
     {
       "source": "/",
@@ -263,7 +244,20 @@
           "value": ".+"
         }
       ],
-      "destination": "/_m/eur/index.html"
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "(GB|US|AU|AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE)"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|ChatGPT-User|Claude-User|Perplexity-User).*"
+        }
+      ],
+      "destination": "/intl",
+      "permanent": false
     },
     {
       "source": "/:page(how-it-works|our-work|about|contact|industries|pricing|faq|reviews|window-and-door-software|pest-control-app|engineering-firm-software|laboratory-sample-collection-app|privacy|terms)",
@@ -274,30 +268,20 @@
           "value": ".+"
         }
       ],
-      "destination": "/_m/eur/:page.html"
-    },
-    {
-      "source": "/((?!api/|_vercel/|llms\\.txt$|agents\\.md$).*)",
-      "has": [
+      "missing": [
         {
           "type": "header",
           "key": "x-vercel-ip-country",
-          "value": ".+"
+          "value": "(GB|US|AU|AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE)"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|ChatGPT-User|Claude-User|Perplexity-User).*"
         }
       ],
-      "destination": "/_m/eur/index.html"
-    },
-    {
-      "source": "/",
-      "destination": "/_m/eur/index.html"
-    },
-    {
-      "source": "/:page(how-it-works|our-work|about|contact|industries|pricing|faq|reviews|window-and-door-software|pest-control-app|engineering-firm-software|laboratory-sample-collection-app|privacy|terms)",
-      "destination": "/_m/eur/:page.html"
-    },
-    {
-      "source": "/((?!api/|_vercel/|llms\\.txt$|agents\\.md$).*)",
-      "destination": "/_m/eur/index.html"
+      "destination": "/intl/:page",
+      "permanent": false
     }
   ]
 }

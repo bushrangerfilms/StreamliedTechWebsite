@@ -1,59 +1,51 @@
 import { useEffect } from "react";
-import { SITE_ORIGIN, type RouteSeo } from "@/lib/seo-routes";
+import { currentMarket, localisePrices } from "@/lib/pricing";
+import { hreflangAlternates, pageUrl, type RouteSeo } from "@/lib/seo-routes";
 
 type SeoOptions = Pick<RouteSeo, "title" | "description" | "canonical" | "noindex">;
 
-function setMeta(selector: string, attr: string, value: string, content: string) {
-  let el = document.head.querySelector<HTMLMetaElement>(selector);
+function setMeta(attr: "name" | "property", key: string, content: string) {
+  let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
   if (!el) {
     el = document.createElement("meta");
-    el.setAttribute(attr, value);
+    el.setAttribute(attr, key);
     document.head.appendChild(el);
   }
   el.setAttribute("content", content);
-  return el;
+}
+
+function addLink(attributes: Record<string, string>) {
+  const el = document.createElement("link");
+  for (const [name, value] of Object.entries(attributes)) el.setAttribute(name, value);
+  document.head.appendChild(el);
 }
 
 /**
- * The app ships one index.html for every route, so without this every page
- * inherits the homepage's description and canonical. Sets them per route and
- * restores the shell's values on unmount.
+ * The prerendered file carries the right head for the page that was opened;
+ * this keeps it right as the visitor moves around. Every page calls it, so
+ * each call sets the whole head for its route, in the visitor's market:
+ * prices in the description, a self canonical and the hreflang set. A noindex
+ * page (the 404) has neither a canonical nor hreflang.
  */
 export function useSeo({ title, description, canonical, noindex }: SeoOptions) {
   useEffect(() => {
-    const previousTitle = document.title;
-    const descEl = document.head.querySelector<HTMLMetaElement>('meta[name="description"]');
-    const previousDescription = descEl?.getAttribute("content") ?? "";
-    const canonicalEl = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    const previousCanonical = canonicalEl?.getAttribute("href") ?? "";
-    const ogUrlEl = document.head.querySelector<HTMLMetaElement>('meta[property="og:url"]');
-    const previousOgUrl = ogUrlEl?.getAttribute("content") ?? "";
-    const ogTitleEl = document.head.querySelector<HTMLMetaElement>('meta[property="og:title"]');
-    const previousOgTitle = ogTitleEl?.getAttribute("content") ?? "";
-    const ogDescEl = document.head.querySelector<HTMLMetaElement>('meta[property="og:description"]');
-    const previousOgDescription = ogDescEl?.getAttribute("content") ?? "";
-
-    const canonicalUrl = `${SITE_ORIGIN}${canonical}`;
+    const market = currentMarket();
+    const localDescription = localisePrices(description, market);
 
     document.title = title;
-    descEl?.setAttribute("content", description);
-    canonicalEl?.setAttribute("href", canonicalUrl);
-    ogUrlEl?.setAttribute("content", canonicalUrl);
-    ogTitleEl?.setAttribute("content", title);
-    ogDescEl?.setAttribute("content", description);
+    setMeta("name", "description", localDescription);
+    setMeta("property", "og:title", title);
+    setMeta("property", "og:description", localDescription);
 
-    const robotsEl = noindex
-      ? setMeta('meta[name="robots"]', "name", "robots", "noindex, follow")
-      : null;
+    document.head
+      .querySelectorAll('link[rel="canonical"], link[rel="alternate"][hreflang], meta[property="og:url"], meta[name="robots"]')
+      .forEach((el) => el.remove());
 
-    return () => {
-      document.title = previousTitle;
-      descEl?.setAttribute("content", previousDescription);
-      canonicalEl?.setAttribute("href", previousCanonical);
-      ogUrlEl?.setAttribute("content", previousOgUrl);
-      ogTitleEl?.setAttribute("content", previousOgTitle);
-      ogDescEl?.setAttribute("content", previousOgDescription);
-      robotsEl?.remove();
-    };
+    if (noindex) setMeta("name", "robots", "noindex, follow");
+    if (!canonical) return;
+    const url = pageUrl(market, canonical);
+    addLink({ rel: "canonical", href: url });
+    setMeta("property", "og:url", url);
+    for (const alternate of hreflangAlternates(canonical)) addLink({ rel: "alternate", ...alternate });
   }, [title, description, canonical, noindex]);
 }

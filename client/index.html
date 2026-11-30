@@ -36,7 +36,16 @@
         "logo": "https://streamlinedai.tech/images/logo-mark.png",
         "description": "Custom apps for trade and service businesses. Your own app, built around how you already work, with everything in one place.",
         "founder": { "@type": "Person", "name": "Pete Harris" },
-        "address": { "@type": "PostalAddress", "addressCountry": "IE" },
+        "identifier": { "@type": "PropertyValue", "name": "Company registration number", "value": "805162" },
+        "email": "peter@streamlinedai.tech",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Castleblakeney",
+          "addressLocality": "Ballinasloe",
+          "addressRegion": "Co. Galway",
+          "postalCode": "H53 YA97",
+          "addressCountry": "IE"
+        },
         "areaServed": [
           { "@type": "Country", "name": "Ireland" },
           { "@type": "Country", "name": "United Kingdom" },
@@ -54,8 +63,7 @@
 
     <!-- Vercel Speed Insights, cookieless and first-party, so no consent
          gate. Web Analytics is injected from client/src/main.tsx because its
-         script lives at a per-project path only known at build time. The
-         catch-all SPA rewrite in vercel.json must keep excluding /_vercel/. -->
+         script lives at a per-project path only known at build time. -->
     <script>
       window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
     </script>

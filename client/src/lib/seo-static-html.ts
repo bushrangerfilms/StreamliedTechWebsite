@@ -22,7 +22,8 @@
  * the client bundle on every visit. Only the prerender plugin and the
  * mirror check import this file.
  *
- * /privacy and /terms have no mirror (head-only prerender).
+ * /privacy and /terms have no mirror (head-only prerender). "/404" is the
+ * body of 404.html.
  * The trade pages and /industries (18 Nov 2026) have mirrors at the end.
  */
 
@@ -523,5 +524,12 @@ ${TRADE_COST}
 ${tradeFaq("laboratory")}
 <p>We have also built <a href="/window-and-door-software">software for window and door companies</a>. See all the <a href="/industries">industries we build custom apps for</a>.</p>
 ${CLOSING}
+</main>`,
+
+  "/404": `
+<main>
+<h1>Page not found</h1>
+<p>That page does not exist, or it has moved. <a href="/">Head back to the home page</a>, or <a href="/contact">ask for a call</a>.</p>
+${NAV}
 </main>`,
 };

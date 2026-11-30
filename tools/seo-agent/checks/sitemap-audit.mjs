@@ -17,6 +17,9 @@ const EXPECTED = config.site.marketing_routes;            // indexable routes
 const NOINDEX = config.site.noindex_routes || [];
 const ALIASES = Object.keys(config.site.aliases || {});
 
+const PREFIXES = Object.values(config.site.market_prefixes || { default: '' });
+// Every indexable route in every market (Option B, 30 Nov 2026): /pricing, /uk/pricing, /us/pricing, ...
+const EXPECTED_ALL = PREFIXES.flatMap(prefix => EXPECTED.map(r => (prefix ? (r === '/' ? prefix : prefix + r) : r)));
 const findings = [];
 const locs = (xml) => (xml.match(/<loc>([^<]+)<\/loc>/g) || []).map(m => m.replace(/<\/?loc>/g, '').trim());
 const toPath = (u) => { try { return new URL(u).pathname.replace(/\/$/, '') || '/'; } catch { return u; } };
@@ -36,8 +39,8 @@ const livePaths = new Set(liveUrls.map(toPath));
 if (liveXml) {
   if (!liveXml.includes('<urlset')) findings.push({ severity: 'error', kind: 'sitemap_not_xml', detail: 'Live sitemap.xml is not a <urlset> document (the SPA shell is probably being served for it)' });
 
-  const missing = EXPECTED.filter(r => !livePaths.has(r));
-  const extra = [...livePaths].filter(p => !EXPECTED.includes(p));
+  const missing = EXPECTED_ALL.filter(r => !livePaths.has(r));
+  const extra = [...livePaths].filter(p => !EXPECTED_ALL.includes(p));
   const noindexListed = [...livePaths].filter(p => NOINDEX.includes(p));
   const aliasListed = [...livePaths].filter(p => ALIASES.includes(p));
   if (missing.length) findings.push({ severity: 'warning', kind: 'sitemap_missing_routes', detail: `Indexable routes not in sitemap: ${missing.join(', ')}`, auto_fix: 'add_to_sitemap', routes: missing });
