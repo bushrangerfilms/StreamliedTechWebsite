@@ -25,7 +25,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist/public");
-const MARKET = "eur-vat";
+// The default market (Ireland and the EU) lives at the unprefixed addresses.
 
 const require = createRequire(import.meta.url);
 function loadPlaywright(): typeof import("playwright-core") {
@@ -58,9 +58,9 @@ function serve(): Promise<{ url: string; close: () => void }> {
       return res.end(readFileSync(file));
     }
     const page = pathname === "/" ? "index.html" : `${pathname.replace(/^\//, "")}.html`;
-    const target = path.join(DIST, "_m", MARKET, page);
-    const send = existsSync(target) ? target : path.join(DIST, "_m", MARKET, "index.html");
-    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+    const target = path.join(DIST, page);
+    const send = existsSync(target) ? target : path.join(DIST, "404.html");
+    res.writeHead(send === target ? 200 : 404, { "Content-Type": "text/html; charset=utf-8" });
     res.end(readFileSync(send));
   });
   return new Promise((resolve) =>
@@ -106,7 +106,7 @@ function check(condition: boolean, message: string) {
 }
 
 async function main() {
-  if (!existsSync(path.join(DIST, "_m", MARKET, "contact.html"))) throw new Error("Run npm run build first.");
+  if (!existsSync(path.join(DIST, "contact.html"))) throw new Error("Run npm run build first.");
   const { chromium } = loadPlaywright();
   const site = await serve();
   const browser = await chromium.launch(

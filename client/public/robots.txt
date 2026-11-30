@@ -1,7 +1,4 @@
 User-agent: *
 Allow: /
 
-# /dev is kept out of results with a noindex meta tag rather than a Disallow
-# here. Blocking the crawl would stop Google ever reading that tag.
-
 Sitemap: https://streamlinedai.tech/sitemap.xml

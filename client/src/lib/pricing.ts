@@ -5,21 +5,24 @@
  * Vercel's country header (x-vercel-ip-country). There is no live exchange
  * rate: each market has fixed, rounded price points, set here by hand.
  *
- * Which market a visitor gets:
- *   - "eur-vat": Ireland and the rest of the EU. Euro, "+ VAT".
- *   - "gbp":     the UK. Pounds, "+ VAT".
- *   - "usd":     the US. Dollars, no tax wording.
- *   - "aud":     Australia. Australian dollars, "excl. GST".
- *   - "eur":     everywhere else, and when the country is not known. Euro, no
- *                tax wording. This is the default.
+ * Each market has its own addresses (Pete, 30 Nov 2026: "Separate page per
+ * country with hreflang"), so one address never shows two prices:
+ *   - "eur-vat": Ireland and the rest of the EU. Euro, "+ VAT". The default:
+ *                no prefix ("/", "/pricing"), and what x-default points at.
+ *   - "gbp":     the UK, under /uk. Pounds, "+ VAT".
+ *   - "usd":     the US, under /us. Dollars, no tax wording.
+ *   - "aud":     Australia, under /aus ("/au" is a retired address that still
+ *                redirects home). Australian dollars, "excl. GST".
+ *   - "eur":     everywhere else, under /intl. Euro, no tax wording.
  *
- * How it reaches the page: the build writes every page once per market into
- * dist/public/_m/<market>/ with that market's prices already in the HTML (so
- * a price shows with no JavaScript), and vercel.json rewrites each request to
- * the right folder by country. They are plain static files: nothing is worked
- * out per request, and nothing here needs a setting in Vercel. Each file
- * carries <meta name="st-market">, which is how the app knows its market once
- * JavaScript runs. The build fails if vercel.json and MARKET_COUNTRIES drift
+ * How it reaches the page: the build writes every page once per market, at
+ * that market's address, with its prices already in the HTML (so a price shows
+ * with no JavaScript). The app reads its market from the address. A visitor
+ * who asks for a default address from another country is sent (307) to their
+ * market's copy by the redirects in vercel.json, using Vercel's country header
+ * (x-vercel-ip-country). Crawlers are never redirected, and a market address
+ * is never redirected, so there is no loop. Nothing here needs a setting in
+ * Vercel. The build fails if vercel.json or the sitemap drift from this file
  * (script/check-prerender-mirrors.ts).
  *
  * EVERY FIGURE IN THE TABLE IS APPROVED BY PETE. The euro build and Whole
@@ -33,7 +36,30 @@
 
 export type Market = "eur" | "eur-vat" | "gbp" | "usd" | "aud";
 
-export const DEFAULT_MARKET: Market = "eur";
+export const DEFAULT_MARKET: Market = "eur-vat";
+
+/** The prefix each market's addresses carry. The default market has none. */
+export const MARKET_PATHS: Record<Market, string> = {
+  "eur-vat": "",
+  gbp: "/uk",
+  usd: "/us",
+  aud: "/aus",
+  eur: "/intl",
+};
+
+/** The market an address belongs to, from its first segment. Unprefixed means the default. */
+export function marketFromPath(pathname: string): Market {
+  const first = `/${pathname.split("/")[1] ?? ""}`;
+  const found = (Object.keys(MARKET_PATHS) as Market[]).find((m) => MARKET_PATHS[m] !== "" && MARKET_PATHS[m] === first);
+  return found ?? DEFAULT_MARKET;
+}
+
+/** A page's address in a market: ("gbp", "/pricing") is "/uk/pricing", ("gbp", "/") is "/uk". */
+export function marketPath(market: Market, path: string): string {
+  const prefix = MARKET_PATHS[market];
+  if (!prefix) return path;
+  return path === "/" ? prefix : `${prefix}${path}`;
+}
 
 export const MARKETS: Record<Market, { currency: string; build: string; whole: string; monthly: string }> = {
   eur: { currency: "EUR", build: "From €4,900", whole: "From €120,000", monthly: "From €120 a month" },
@@ -65,9 +91,9 @@ export const EU_COUNTRIES = [
 ];
 
 /**
- * Country to market, in the order vercel.json must test them. A market with
- * `countries: null` takes every country not matched above it. A request with
- * no country at all gets DEFAULT_MARKET.
+ * Country to market, in the order the country redirects in vercel.json test
+ * them. A market with `countries: null` takes every country not matched above
+ * it. A request with no country at all stays on the default market.
  */
 export const MARKET_COUNTRIES: { market: Market; countries: string[] | null }[] = [
   { market: "gbp", countries: ["GB"] },
@@ -77,13 +103,22 @@ export const MARKET_COUNTRIES: { market: Market; countries: string[] | null }[] 
   { market: "eur", countries: null },
 ];
 
-/** The market the page was built for (see the header comment). */
+/** The market of the address the visitor is on (see the header comment). */
 export function currentMarket(): Market {
-  if (typeof document === "undefined") return DEFAULT_MARKET;
-  const value = document.querySelector('meta[name="st-market"]')?.getAttribute("content");
-  return value && value in MARKETS ? (value as Market) : DEFAULT_MARKET;
+  if (typeof window === "undefined") return DEFAULT_MARKET;
+  return marketFromPath(window.location.pathname);
 }
 
 export function currentPrices() {
   return MARKETS[currentMarket()];
+}
+
+/** Text written with the default market's prices (a description, a whole page) in another market's. */
+export function localisePrices(text: string, market: Market): string {
+  const from = MARKETS[DEFAULT_MARKET];
+  const to = MARKETS[market];
+  return (["whole", "build", "monthly"] as const).reduce(
+    (out, key) => out.split(from[key]).join(to[key]).split(inline(from[key])).join(inline(to[key])),
+    text,
+  );
 }

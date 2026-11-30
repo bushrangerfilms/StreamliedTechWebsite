@@ -38,7 +38,9 @@ const sitemap = read(S.sitemap_file) || '';
 
 // ---- 1. sitemap, title and H1 (from source) ----
 for (const route of routes) {
-  if (!sitemap.includes(`<loc>${S.origin}${route}</loc>`)) findings.push({ severity: 'error', kind: 'trade_page_not_in_sitemap', route });
+  for (const prefix of Object.values(S.market_prefixes || { default: '' })) {
+    if (!sitemap.includes(`<loc>${S.origin}${prefix}${route}</loc>`)) findings.push({ severity: 'error', kind: 'trade_page_not_in_sitemap', route, detail: `${prefix}${route}` });
+  }
   const src = read(S.page_sources[route]);
   if (!src) { findings.push({ severity: 'error', kind: 'trade_page_source_missing', route, detail: S.page_sources[route] }); continue; }
   const h1s = [...src.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map(m => collapse(m[1].replace(/<[^>]+>/g, ' ')));
@@ -66,15 +68,18 @@ for (const file of [...scan('client/src/pages'), ...scan('client/src/components'
 const marketsSrc = read(S.markets_file) || '';
 const marketBlock = marketsSrc.match(/export const MARKETS[^=]*=\s*\{([\s\S]*?)\n\};/)?.[1] || '';
 const markets = Object.fromEntries([...marketBlock.matchAll(/^\s*"?([a-z-]+)"?:\s*\{[^}]*build:\s*"([^"]+)"/gm)].map(m => [m[1], m[2]]));
-const builtRoot = path.join(REPO_ROOT, S.built_dir, '_m');
-if (!existsSync(builtRoot)) {
-  couldNotCheck.push('No build found at dist/public/_m: testimonials, links, FAQ markup and per-market prices in the built pages were NOT checked. Run `npx vite build` from the repo root, then run this again.');
+const builtRoot = path.join(REPO_ROOT, S.built_dir);
+const prefixOf = (market) => (S.market_prefixes || {})[market] ?? null;
+if (!existsSync(path.join(builtRoot, 'index.html'))) {
+  couldNotCheck.push('No build found at dist/public: testimonials, links, FAQ markup and per-market prices in the built pages were NOT checked. Run `npx vite build` from the repo root, then run this again.');
 } else if (!Object.keys(markets).length) {
   couldNotCheck.push('Could not read the market list from client/src/lib/pricing.ts.');
 } else {
   for (const [market, buildPrice] of Object.entries(markets)) for (const route of routes) {
-    const file = path.join(builtRoot, market, `${route.slice(1)}.html`);
-    const where = `_m/${market}/${route.slice(1)}.html`;
+    const prefix = prefixOf(market);
+    if (prefix === null) { couldNotCheck.push(`No address prefix for market ${market} in config/checks.json site.market_prefixes`); continue; }
+    const where = `${prefix.slice(1)}${prefix ? '/' : ''}${route.slice(1)}.html`;
+    const file = path.join(builtRoot, where);
     if (!existsSync(file)) { findings.push({ severity: 'error', kind: 'built_page_missing', route, where }); continue; }
     const html = readFileSync(file, 'utf8');
     const main = html.match(/<main>([\s\S]*?)<\/main>/)?.[1] || '';

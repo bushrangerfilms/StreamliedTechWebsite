@@ -1,9 +1,9 @@
 import type { Plugin } from "vite";
 import fs from "fs";
 import path from "path";
-import { PRERENDER_ROUTES, SITE_ORIGIN, type RouteSeo } from "./client/src/lib/seo-routes";
+import { PRERENDER_ROUTES, ROUTE_SEO, SITE_ORIGIN, hreflangAlternates, pageUrl, type RouteSeo } from "./client/src/lib/seo-routes";
 import { STATIC_HTML } from "./client/src/lib/seo-static-html";
-import { DEFAULT_MARKET, MARKETS, inline, type Market } from "./client/src/lib/pricing";
+import { DEFAULT_MARKET, MARKETS, inline, localisePrices, marketPath, type Market } from "./client/src/lib/pricing";
 
 /**
  * Writes one static HTML file per route with that route's meta baked in.
@@ -50,23 +50,22 @@ export function prerenderMetaPlugin(): Plugin {
 
       const shell = fs.readFileSync(shellPath, "utf-8");
 
-      // Every page is written once per market, into _m/<market>/, with that
-      // market's prices already in the HTML (client/src/lib/pricing.ts).
-      // vercel.json sends each visitor to their market's folder by country.
+      // Every page is written once per market, at that market's own address,
+      // with its prices already in the HTML (client/src/lib/pricing.ts). The
+      // default market's "/" is index.html; /uk is uk.html and /uk/pricing is
+      // uk/pricing.html (vercel.json sets cleanUrls).
       for (const market of Object.keys(MARKETS) as Market[]) {
         for (const route of PRERENDER_ROUTES) {
-          const html = forMarket(applyMeta(shell, route), market, route.path);
-          const file = route.path === "/" ? "index.html" : `${route.path.replace(/^\//, "")}.html`;
-          const target = path.join(outDir, "_m", market, file);
+          const html = forMarket(applyMeta(shell, route, market), market, route.path);
+          const target = path.join(outDir, pageFile(market, route.path));
           fs.mkdirSync(path.dirname(target), { recursive: true });
           fs.writeFileSync(target, html, "utf-8");
         }
-        console.log(`[prerender-meta] wrote _m/${market}/ (${PRERENDER_ROUTES.length} pages)`);
+        console.log(`[prerender-meta] wrote ${marketPath(market, "/")} (${market}, ${PRERENDER_ROUTES.length} pages)`);
       }
-      // No index.html may be left at the root: Vercel serves a file before it
-      // looks at any rewrite, so a root index.html would give every country
-      // the same home page.
-      fs.rmSync(shellPath);
+      // The page Vercel serves, with status 404, for any address with no file.
+      fs.writeFileSync(path.join(outDir, "404.html"), applyMeta(shell, ROUTE_SEO.notFound, DEFAULT_MARKET), "utf-8");
+      console.log("[prerender-meta] wrote 404.html");
     },
   };
 }
@@ -98,10 +97,23 @@ function refuseDraftLegalPagesInProduction(): void {
   }
 }
 
+/** Where a page's file goes under the build folder. */
+export function pageFile(market: Market, routePath: string): string {
+  const address = marketPath(market, routePath);
+  return address === "/" ? "index.html" : `${address.slice(1)}.html`;
+}
+
+/** The static body's links to the site's own pages, kept inside the market. */
+function marketLinks(body: string, market: Market): string {
+  const pages = new Set(PRERENDER_ROUTES.map((r) => r.path));
+  return body.replace(/(<a href=")(\/[^"]*)(")/g, (whole, open: string, href: string, close: string) =>
+    pages.has(href) ? `${open}${marketPath(market, href)}${close}` : whole,
+  );
+}
+
 /** One page's HTML for one market: its prices swapped in and its market marked. */
 function forMarket(html: string, market: Market, routePath: string): string {
   const from = MARKETS[DEFAULT_MARKET];
-  const to = MARKETS[market];
   // Each figure appears in its capitalised form ("From €4,900") and in its
   // sentence-middle form ("from €4,900"); both are counted and both swapped.
   const count = (text: string) => html.split(text).length - 1 + (html.split(inline(text)).length - 1);
@@ -129,9 +141,7 @@ function forMarket(html: string, market: Market, routePath: string): string {
       `[prerender-meta] ${routePath}: expected ${want[0]} build price(s), ${want[1]} whole-business price(s) and ${want[2]} monthly price(s) in the page, found ${builds}, ${wholes} and ${monthlies}. A price must come from client/src/lib/pricing.ts and nowhere else.`,
     );
   }
-  const swap = (text: string, one: string, two: string) =>
-    text.split(one).join(two).split(inline(one)).join(inline(two));
-  const priced = swap(swap(swap(html, from.whole, to.whole), from.build, to.build), from.monthly, to.monthly);
+  const priced = localisePrices(html, market);
   const marked = priced.replace(/<\/head>/i, `  <meta name="st-market" content="${market}" />\n  </head>`);
   if (marked === priced) throw new Error(`[prerender-meta] ${routePath}: no </head> to mark the market in`);
   return marked;
@@ -157,8 +167,8 @@ function replaceMetaContent(html: string, attr: string, name: string, content: s
   );
 }
 
-function applyMeta(shell: string, route: RouteSeo): string {
-  const canonicalUrl = `${SITE_ORIGIN}${route.canonical}`;
+function applyMeta(shell: string, route: RouteSeo, market: Market): string {
+  const canonicalUrl = route.canonical ? pageUrl(market, route.canonical) : "";
   let html = shell;
 
   html = html.replace(
@@ -169,7 +179,6 @@ function applyMeta(shell: string, route: RouteSeo): string {
   html = replaceMetaContent(html, "name", "description", route.description);
   html = replaceMetaContent(html, "property", "og:title", route.title);
   html = replaceMetaContent(html, "property", "og:description", route.description);
-  html = replaceMetaContent(html, "property", "og:url", canonicalUrl);
   html = replaceMetaContent(html, "name", "twitter:title", route.title);
   html = replaceMetaContent(html, "name", "twitter:description", route.description);
   if (route.image) {
@@ -178,10 +187,22 @@ function applyMeta(shell: string, route: RouteSeo): string {
     html = replaceMetaContent(html, "name", "twitter:image", imageUrl);
   }
 
-  html = html.replace(
-    /<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/i,
-    `<link rel="canonical" href="${escapeAttr(canonicalUrl)}" />`,
-  );
+  const canonicalTag = /[ \t]*<link\s+rel="canonical"\s+href="[^"]*"\s*\/>\r?\n?/i;
+  if (!canonicalTag.test(html)) throw new Error(`[prerender-meta] ${route.path}: the shell has no canonical link to replace`);
+  if (canonicalUrl) {
+    // A self canonical in this market, and the same page's address in every market.
+    html = replaceMetaContent(html, "property", "og:url", canonicalUrl);
+    const links = [
+      `<link rel="canonical" href="${escapeAttr(canonicalUrl)}" />`,
+      ...hreflangAlternates(route.canonical).map(
+        (a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${escapeAttr(a.href)}" />`,
+      ),
+    ];
+    html = html.replace(canonicalTag, links.map((link) => `    ${link}\n`).join(""));
+  } else {
+    // The 404 page is no page's canonical copy.
+    html = html.replace(canonicalTag, "").replace(/[ \t]*<meta\s+property="og:url"[^>]*\/>\r?\n?/i, "");
+  }
 
   if (route.noindex) {
     html = html.replace(
@@ -198,7 +219,7 @@ function applyMeta(shell: string, route: RouteSeo): string {
   if (staticHtml) {
     const withBody = html.replace(
       /<div id="root"><\/div>/i,
-      `<div id="root">${staticHtml}</div>`,
+      `<div id="root">${marketLinks(staticHtml, market)}</div>`,
     );
     if (withBody === html) {
       throw new Error(

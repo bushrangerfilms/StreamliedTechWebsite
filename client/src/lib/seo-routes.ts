@@ -1,15 +1,42 @@
-import { DEFAULT_MARKET, MARKETS, inline } from "./pricing";
+import { DEFAULT_MARKET, EU_COUNTRIES, MARKETS, inline, marketPath, type Market } from "./pricing";
 import { faqPlainText as siteFaqPlainText } from "./faq";
 import { AREA_SERVED, faqPlainText, type TradeKey } from "./trade-faq";
 
 export const SITE_ORIGIN = "https://streamlinedai.tech";
+
+/** A page's full address in a market. */
+export function pageUrl(market: Market, path: string): string {
+  return `${SITE_ORIGIN}${marketPath(market, path)}`;
+}
+
+/**
+ * The hreflang set every indexable page carries, the same on all of a page's
+ * market copies. Each EU country is listed against the default (euro + VAT)
+ * address, matching who is shown it; "en" is everywhere else; x-default is the
+ * default address.
+ */
+export function hreflangAlternates(path: string): { hreflang: string; href: string }[] {
+  const to = (hreflang: string, market: Market) => ({ hreflang, href: pageUrl(market, path) });
+  return [
+    to("en-IE", DEFAULT_MARKET),
+    ...EU_COUNTRIES.filter((c) => c !== "IE").map((c) => to(`en-${c}`, DEFAULT_MARKET)),
+    to("en-GB", "gbp"),
+    to("en-US", "usd"),
+    to("en-AU", "aud"),
+    to("en", "eur"),
+    to("x-default", DEFAULT_MARKET),
+  ];
+}
 
 export interface RouteSeo {
   /** Path the crawler requests. Also the prerendered file's name. */
   path: string;
   title: string;
   description: string;
-  /** Path only. Aliased routes point at the path they should be indexed under. */
+  /**
+   * Path only, without a market prefix (pageUrl adds it). Aliased routes point
+   * at the path they should be indexed under. Empty means no canonical.
+   */
   canonical: string;
   /** Keep out of results. Crawling stays allowed so the tag is seen. */
   noindex?: boolean;
@@ -211,26 +238,19 @@ export const ROUTE_SEO = {
     description: "The terms that apply to the Streamlined Tech website and to any demo we send you.",
     canonical: "/terms",
   },
-  admin: {
-    path: "/dev",
-    title: "Admin | Streamlined Tech",
-    description: "Internal analytics.",
-    canonical: "/dev",
-    noindex: true,
-  },
   notFound: {
     path: "/404",
     title: "Page not found | Streamlined Tech",
     description: "That page does not exist.",
-    canonical: "/",
+    canonical: "",
     noindex: true,
   },
 } satisfies Record<string, RouteSeo>;
 
 /**
- * Routes that get a prerendered HTML file. The 404 route is excluded: the host
- * rewrite means any unmatched path falls through to the SPA shell, so there is
- * no single path to write it to.
+ * Routes that get a prerendered HTML file in every market. The 404 route is
+ * not one of them: it is written once, as 404.html, which Vercel serves with
+ * status 404 for any address that has no file.
  */
 export const PRERENDER_ROUTES: RouteSeo[] = [
   ROUTE_SEO.home,

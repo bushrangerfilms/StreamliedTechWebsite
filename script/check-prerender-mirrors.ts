@@ -14,13 +14,14 @@
 //
 // Run standalone with `npx tsx script/check-prerender-mirrors.ts` (after a
 // build), or let script/build.ts run it as part of `npm run build`.
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { STATIC_HTML } from "../client/src/lib/seo-static-html";
-import { PRERENDER_ROUTES } from "../client/src/lib/seo-routes";
+import { PRERENDER_ROUTES, ROUTE_SEO, hreflangAlternates, pageUrl } from "../client/src/lib/seo-routes";
 import { DEFAULT_MARKET, MARKETS, inline, type Market } from "../client/src/lib/pricing";
-import { expectedRewrites } from "./market-rewrites";
+import { pageFile } from "../vite-plugin-prerender-meta";
+import { countryRedirects, sitemapEntries, type Redirect } from "./market-routing";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -55,7 +56,25 @@ const PAGE_COMPONENTS: Record<string, string[]> = {
   "/engineering-firm-software": ["client/src/pages/engineering-firm-software.tsx", SHARED.header, SHARED.tradeSections, SHARED.tradeFaq, SHARED.prices, SHARED.quotes, SHARED.closing],
   "/laboratory-sample-collection-app": ["client/src/pages/laboratory-sample-collection-app.tsx", SHARED.header, SHARED.tradeSections, SHARED.tradeFaq, SHARED.prices, SHARED.closing],
   "/contact": ["client/src/pages/contact.tsx", SHARED.header, SHARED.form],
+  "/404": ["client/src/pages/not-found.tsx", SHARED.header],
 };
+
+/**
+ * Addresses that must have no page: they were live 200 copies of the home page
+ * before 30 Nov 2026 (job website-seo-fixes-1130), or are close to a market
+ * prefix. Vercel answers each with 404.html and status 404 only if no built
+ * file matches it, which is what this checks.
+ */
+const MUST_NOT_EXIST = ["/blog", "/book", "/dev", "/ads.txt", "/this-page-does-not-exist-xyz", "/uk/blog", "/us/dev", "/aus/x", "/intl/book", "/eur", "/gb"];
+// (/index is left out: with cleanUrls Vercel redirects it to /.)
+
+/** The retired addresses, each a 301 that must survive any change here. */
+const RETIRED: [string, string][] = [
+  ["/privacy-policy", "/privacy"], ["/terms--conditions", "/terms"], ["/home-8692-4637", "/"], ["/business", "/"],
+  ["/galway", "/"], ["/contractors", "/"], ["/installers", "/"], ["/australia", "/"], ["/mining", "/"], ["/au", "/"],
+  ["/ai-training", "/"], ["/guide/set-up-ai-for-business-ireland", "/"], ["/guide/:path*", "/"], ["/ai-employees", "/"],
+  ["/ai-employees/:region", "/"], ["/details", "/"], ["/details/thanks", "/"], ["/products", "/our-work"],
+];
 
 /** The trade pages: each shows the build price (never the whole-business one). */
 const TRADE_PAGES = ["/window-and-door-software", "/pest-control-app", "/engineering-firm-software", "/laboratory-sample-collection-app"];
@@ -85,7 +104,7 @@ function mirrorChunks(html: string): string[] {
 
 export function checkPrerenderMirrors(distDir = "dist/public"): void {
   const errors: string[] = [];
-  const prerenderPaths = new Set(PRERENDER_ROUTES.map((r) => r.path));
+  const prerenderPaths = new Set([...PRERENDER_ROUTES.map((r) => r.path), ROUTE_SEO.notFound.path]);
 
   for (const [routePath, mirror] of Object.entries(STATIC_HTML)) {
     if (!prerenderPaths.has(routePath)) {
@@ -108,13 +127,7 @@ export function checkPrerenderMirrors(distDir = "dist/public"): void {
     }
 
     // 1. The built file must carry the component's H1 text in raw HTML.
-    const distFile = path.join(
-      REPO_ROOT,
-      distDir,
-      "_m",
-      DEFAULT_MARKET,
-      routePath === "/" ? "index.html" : `${routePath.replace(/^\//, "")}.html`,
-    );
+    const distFile = path.join(REPO_ROOT, distDir, routePath === ROUTE_SEO.notFound.path ? "404.html" : pageFile(DEFAULT_MARKET, routePath));
     if (!existsSync(distFile)) {
       errors.push(`${routePath}: built file ${path.relative(REPO_ROOT, distFile)} does not exist`);
     } else {
@@ -132,47 +145,100 @@ export function checkPrerenderMirrors(distDir = "dist/public"): void {
     }
   }
 
-  // 3. Every market has every page, with its own prices and nobody else's.
+  // 3. Every market has every page at its own address, with its own prices
+  // and nobody else's, a self canonical and the full hreflang set.
   for (const market of Object.keys(MARKETS) as Market[]) {
     for (const route of PRERENDER_ROUTES) {
-      const file = route.path === "/" ? "index.html" : `${route.path.replace(/^\//, "")}.html`;
-      const full = path.join(REPO_ROOT, distDir, "_m", market, file);
+      const file = pageFile(market, route.path);
+      const full = path.join(REPO_ROOT, distDir, file);
       if (!existsSync(full)) {
-        errors.push(`market ${market}: built file _m/${market}/${file} does not exist`);
+        errors.push(`market ${market}: built file ${file} does not exist`);
         continue;
       }
       const html = readFileSync(full, "utf-8");
       if (!html.includes(`<meta name="st-market" content="${market}" />`)) {
-        errors.push(`market ${market}: _m/${market}/${file} does not carry its st-market tag`);
+        errors.push(`market ${market}: ${file} does not carry its st-market tag`);
       }
+      const canonicals = html.match(/<link rel="canonical" href="([^"]+)"/g) ?? [];
+      if (canonicals.length !== 1 || !canonicals[0].includes(`"${pageUrl(market, route.path)}"`)) {
+        errors.push(`market ${market}: ${file} must have one canonical, ${pageUrl(market, route.path)} (found ${canonicals.join(", ") || "none"})`);
+      }
+      const alternates = Array.from(html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g), (m) => `${m[1]} ${m[2]}`);
+      const wantAlternates = hreflangAlternates(route.path).map((a) => `${a.hreflang} ${a.href}`);
+      if (JSON.stringify(alternates) !== JSON.stringify(wantAlternates)) {
+        errors.push(`market ${market}: ${file} does not carry the full hreflang set (x-default ${pageUrl(DEFAULT_MARKET, route.path)})`);
+      }
+      if (/<meta name="robots"/.test(html)) errors.push(`market ${market}: ${file} has a robots meta tag; every market page is indexable`);
       const money = html.match(/[Ff]rom (?:[A-Z]{0,2}[€£$])\d+(?:,\d{3})*(?: a month)?(?: \+ VAT| excl\. GST)?/g) ?? [];
       const allowed = [MARKETS[market].build, MARKETS[market].whole, MARKETS[market].monthly];
       const wrong = money.filter((m) => !allowed.some((a) => a === m || inline(a) === m));
-      if (wrong.length) errors.push(`market ${market}: _m/${market}/${file} shows a price that is not this market's: ${wrong.join(", ")}`);
+      if (wrong.length) errors.push(`market ${market}: ${file} shows a price that is not this market's: ${wrong.join(", ")}`);
       const priced = route.path === "/" || route.path === "/how-it-works" || route.path === "/pricing";
       const buildOnly = TRADE_PAGES.includes(route.path);
       if (buildOnly && !html.includes(MARKETS[market].build)) {
-        errors.push(`market ${market}: _m/${market}/${file} is missing its build price (${MARKETS[market].build})`);
+        errors.push(`market ${market}: ${file} is missing its build price (${MARKETS[market].build})`);
       }
       if (route.path !== "/faq" && buildOnly && !html.includes(inline(MARKETS[market].monthly))) {
-        errors.push(`market ${market}: _m/${market}/${file} is missing its monthly wording (${MARKETS[market].monthly})`);
+        errors.push(`market ${market}: ${file} is missing its monthly wording (${MARKETS[market].monthly})`);
       }
       if (route.path === "/faq" && !(html.includes(MARKETS[market].build) && html.includes(inline(MARKETS[market].monthly)))) {
-        errors.push(`market ${market}: _m/${market}/${file} is missing its prices (${MARKETS[market].build} / ${inline(MARKETS[market].monthly)})`);
+        errors.push(`market ${market}: ${file} is missing its prices (${MARKETS[market].build} / ${inline(MARKETS[market].monthly)})`);
       }
       if (priced && !allowed.every((p) => html.includes(p))) {
-        errors.push(`market ${market}: _m/${market}/${file} is missing one of its prices (${allowed.join(" / ")})`);
+        errors.push(`market ${market}: ${file} is missing one of its prices (${allowed.join(" / ")})`);
       }
     }
   }
-  if (existsSync(path.join(REPO_ROOT, distDir, "index.html"))) {
-    errors.push(`${distDir}/index.html exists: Vercel would serve it to every country ahead of the market rewrites`);
+  // 4. An address with no page is a real 404: no rewrite can turn it into a
+  // page, no built file answers it, and 404.html is its own page.
+  const vercel = JSON.parse(readFileSync(path.join(REPO_ROOT, "vercel.json"), "utf-8"));
+  if (vercel.rewrites?.length) errors.push("vercel.json has rewrites: an unknown address could be answered with a page and status 200 again");
+  if (vercel.cleanUrls !== true || vercel.trailingSlash !== false) errors.push("vercel.json must set cleanUrls: true and trailingSlash: false (each page is a file at its own address)");
+  const dist = (rel: string) => path.join(REPO_ROOT, distDir, rel);
+  for (const address of MUST_NOT_EXIST) {
+    const rel = address.slice(1);
+    const hit = [rel, `${rel}.html`, `${rel}/index.html`].find((f) => existsSync(dist(f)) && statSync(dist(f)).isFile());
+    if (hit) errors.push(`${address} must be a 404, but ${distDir}/${hit} would answer it`);
+  }
+  const notFoundFile = dist("404.html");
+  if (!existsSync(notFoundFile)) {
+    errors.push(`${distDir}/404.html does not exist, so Vercel would show its own error page`);
+  } else {
+    const nf = readFileSync(notFoundFile, "utf-8");
+    const homeH1 = componentH1s(normalisedComponentSource(PAGE_COMPONENTS["/"][0]))[0];
+    if (!nf.includes("<h1>Page not found</h1>")) errors.push("404.html does not have its own H1 (Page not found)");
+    const nfBody = nf.split('<div id="root">')[1] ?? "";
+    const nfTitle = nf.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
+    if (homeH1 && (nfBody.includes(homeH1) || nfTitle.includes(homeH1.replace(/\.$/, "")))) errors.push("404.html carries the home page's H1 or title");
+    if (!nf.includes('<meta name="robots" content="noindex, follow" />')) errors.push("404.html is not noindex");
+    if (/<link rel="(canonical|alternate)"/.test(nf)) errors.push("404.html has a canonical or hreflang link; it must have neither");
+    if (!nf.includes(`<title>${ROUTE_SEO.notFound.title}</title>`)) errors.push("404.html does not carry the not-found title");
+  }
+  const ico = dist("favicon.ico");
+  if (!existsSync(ico) || readFileSync(ico).readUInt32LE(0) !== 0x00010000) errors.push(`${distDir}/favicon.ico is missing or is not an icon file`);
+
+  // 5. vercel.json sends visitors to their market exactly as lib/pricing.ts
+  // says, and keeps every retired address's 301.
+  const redirects: Redirect[] = vercel.redirects ?? [];
+  if (JSON.stringify(redirects.filter((r) => r.has)) !== JSON.stringify(countryRedirects())) {
+    errors.push("vercel.json country redirects do not match client/src/lib/pricing.ts. Run: npx tsx script/market-routing.ts --write");
+  }
+  for (const [source, destination] of RETIRED) {
+    if (!redirects.some((r) => !r.has && r.source === source && r.destination === destination && r.statusCode === 301)) {
+      errors.push(`vercel.json lost the 301 from ${source} to ${destination}`);
+    }
+  }
+  for (const r of redirects.filter((x) => x.has)) {
+    if (r.statusCode === 301 || r.statusCode === 308 || r.permanent !== false) errors.push(`country redirect ${r.source} must be temporary`);
+    if (!(r.missing ?? []).some((m) => m.key === "user-agent")) errors.push(`country redirect ${r.source} would redirect crawlers`);
+    if (/^\/(uk|us|aus|intl)(\/|$)/.test(r.source)) errors.push(`country redirect ${r.source} starts on a market address, which could loop`);
   }
 
-  // 4. vercel.json sends each country to its market exactly as lib/pricing.ts says.
-  const vercel = JSON.parse(readFileSync(path.join(REPO_ROOT, "vercel.json"), "utf-8"));
-  if (JSON.stringify(vercel.rewrites) !== JSON.stringify(expectedRewrites())) {
-    errors.push("vercel.json rewrites do not match client/src/lib/pricing.ts. Run: npx tsx script/market-rewrites.ts --write");
+  // 6. The sitemap lists every page in every market, and nothing else.
+  const sitemap = readFileSync(path.join(REPO_ROOT, "client/public/sitemap.xml"), "utf-8");
+  const locs = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), (m) => m[1]);
+  if (JSON.stringify(locs) !== JSON.stringify(sitemapEntries().map((e) => e.url))) {
+    errors.push("client/public/sitemap.xml does not list exactly each page in each market. Run: npx tsx script/market-routing.ts --write");
   }
 
   const unmirrored = PRERENDER_ROUTES.filter((r) => !STATIC_HTML[r.path]).map((r) => r.path);

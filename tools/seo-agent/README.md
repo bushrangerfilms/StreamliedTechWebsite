@@ -11,6 +11,9 @@ call, in his own routine settings. The first run after that is report only, with
   `/pricing`, `/faq` and `/reviews` (fifteen routes), `llms.txt` and `agents.md`; `checks/route-wiring.mjs`
   now checks the two agent files exist, are served as text and are left out of the catch-all. Agent still
   paused.
+- 30 Nov 2026, job website-seo-fixes-1130: per-market addresses with hreflang (`/uk`, `/us`, `/aus`,
+  `/intl`), no rewrites so unknown addresses are real 404s, `/dev` removed; `route-wiring.mjs`,
+  `trade-pages.mjs` and `sitemap-audit.mjs` updated to match. Agent still paused.
 - 18 Nov 2026, PM brief seo-trade-pages-1118: files updated for the worldwide site, prices by country
   and twelve routes (the hub `/industries` and four trade pages added); new `config/trades-built.json`
   and `checks/trade-pages.mjs`; `checks/route-wiring.mjs` now understands the per-market rewrites;
@@ -34,7 +37,7 @@ tools/seo-agent/
 ├── checks/                # each prints JSON to stdout
 │   ├── gsc-snapshot.mjs   # queries, pages, target coverage, striking distance, sitemap status
 │   ├── sitemap-audit.mjs  # live sitemap vs config, robots.txt, repo vs live drift
-│   ├── route-wiring.mjs   # seo-routes.ts vs vercel.json (per-market rewrites) vs sitemap vs App.tsx vs the build
+│   ├── route-wiring.mjs   # seo-routes.ts vs vercel.json (no rewrites, country redirects) vs sitemap vs App.tsx vs the build
 │   ├── trade-pages.mjs    # trade page rules: H1 = title, testimonials word for word, no client links, no typed price, FAQ markup = visible text
 │   ├── page-meta.mjs      # title, description, canonical, og:*, JSON-LD per route
 │   ├── copy-rules.mjs     # Pete's voice and claims rules on live heads and page source
