@@ -130,13 +130,6 @@
           "value": "GB"
         }
       ],
-      "missing": [
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|Preview|Iframely|ImgProxy|Favicon|ChatGPT-User|Claude-User|Perplexity-User).*"
-        }
-      ],
       "destination": "/uk",
       "permanent": false
     },
@@ -147,13 +140,6 @@
           "type": "header",
           "key": "x-vercel-ip-country",
           "value": "GB"
-        }
-      ],
-      "missing": [
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|Preview|Iframely|ImgProxy|Favicon|ChatGPT-User|Claude-User|Perplexity-User).*"
         }
       ],
       "destination": "/uk/:page",
@@ -168,13 +154,6 @@
           "value": "US"
         }
       ],
-      "missing": [
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|Preview|Iframely|ImgProxy|Favicon|ChatGPT-User|Claude-User|Perplexity-User).*"
-        }
-      ],
       "destination": "/us",
       "permanent": false
     },
@@ -185,13 +164,6 @@
           "type": "header",
           "key": "x-vercel-ip-country",
           "value": "US"
-        }
-      ],
-      "missing": [
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|Preview|Iframely|ImgProxy|Favicon|ChatGPT-User|Claude-User|Perplexity-User).*"
         }
       ],
       "destination": "/us/:page",
@@ -206,13 +178,6 @@
           "value": "AU"
         }
       ],
-      "missing": [
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|Preview|Iframely|ImgProxy|Favicon|ChatGPT-User|Claude-User|Perplexity-User).*"
-        }
-      ],
       "destination": "/aus",
       "permanent": false
     },
@@ -223,13 +188,6 @@
           "type": "header",
           "key": "x-vercel-ip-country",
           "value": "AU"
-        }
-      ],
-      "missing": [
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|Preview|Iframely|ImgProxy|Favicon|ChatGPT-User|Claude-User|Perplexity-User).*"
         }
       ],
       "destination": "/aus/:page",
@@ -249,11 +207,6 @@
           "type": "header",
           "key": "x-vercel-ip-country",
           "value": "(GB|US|AU|AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE)"
-        },
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|Preview|Iframely|ImgProxy|Favicon|ChatGPT-User|Claude-User|Perplexity-User).*"
         }
       ],
       "destination": "/intl",
@@ -273,11 +226,6 @@
           "type": "header",
           "key": "x-vercel-ip-country",
           "value": "(GB|US|AU|AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE)"
-        },
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|Preview|Iframely|ImgProxy|Favicon|ChatGPT-User|Claude-User|Perplexity-User).*"
         }
       ],
       "destination": "/intl/:page",

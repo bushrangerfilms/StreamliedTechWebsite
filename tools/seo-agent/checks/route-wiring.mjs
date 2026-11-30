@@ -80,7 +80,7 @@ if (vercel.cleanUrls !== true) findings.push({ severity: 'error', kind: 'clean_u
 const countryRedirects = redirects.filter(r => r.has);
 for (const r of countryRedirects) {
   if (r.permanent !== false || r.statusCode === 301 || r.statusCode === 308) findings.push({ severity: 'error', kind: 'country_redirect_permanent', detail: `${r.source} -> ${r.destination} must be temporary` });
-  if (!(r.missing || []).some(m => m.key === 'user-agent')) findings.push({ severity: 'error', kind: 'country_redirect_hits_crawlers', detail: `${r.source} -> ${r.destination} has no crawler exclusion` });
+  if ([...(r.has || []), ...(r.missing || [])].some(c => c.key !== 'x-vercel-ip-country')) findings.push({ severity: 'error', kind: 'country_redirect_treats_crawlers_differently', detail: `${r.source} -> ${r.destination} tests more than the country; crawlers must get the same redirect as people` });
 }
 for (const [m, prefix] of Object.entries(prefixes)) {
   if (!prefix) continue;

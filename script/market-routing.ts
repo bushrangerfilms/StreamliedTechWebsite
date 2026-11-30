@@ -14,7 +14,9 @@
 // market. Rules it keeps:
 //   - only default addresses are ever redirected, never a market address, so a
 //     loop is impossible and a market address shows the same to everyone;
-//   - crawlers and link previewers are never redirected;
+//   - crawlers and link previewers get exactly what a person gets: only the
+//     country is tested, never the user agent (Pete, 30 Nov 2026: "Keep
+//     redirecting everyone, crawler included");
 //   - a request with no country stays where it is.
 // Vercel reads the visitor's country from its own x-vercel-ip-country header; a
 // visitor cannot set it.
@@ -26,10 +28,6 @@ import { PRERENDER_ROUTES, pageUrl } from "../client/src/lib/seo-routes";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const COUNTRY_HEADER = "x-vercel-ip-country";
-
-/** User agents that are shown exactly the address they ask for. */
-export const CRAWLER_AGENTS =
-  ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|Preview|Iframely|ImgProxy|Favicon|ChatGPT-User|Claude-User|Perplexity-User).*";
 
 type Condition = { type: "header"; key: string; value: string };
 export type Redirect = {
@@ -56,10 +54,7 @@ export function countryRedirects(): Redirect[] {
       // purpose, or Vercel adds the header to the address as a query string)
       // that no market names.
       has: [header(COUNTRY_HEADER, countries ? oneOf(countries) : ".+")],
-      missing: [
-        ...(countries ? [] : [header(COUNTRY_HEADER, oneOf(named))]),
-        header("user-agent", CRAWLER_AGENTS),
-      ],
+      ...(countries ? {} : { missing: [header(COUNTRY_HEADER, oneOf(named))] }),
     };
     out.push({ source: "/", ...conditions, destination: prefix, permanent: false });
     out.push({ source: `/:page(${pages})`, ...conditions, destination: `${prefix}/:page`, permanent: false });

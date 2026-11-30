@@ -20,9 +20,12 @@
  * with no JavaScript). The app reads its market from the address. A visitor
  * who asks for a default address from another country is sent (307) to their
  * market's copy by the redirects in vercel.json, using Vercel's country header
- * (x-vercel-ip-country). Crawlers are never redirected, and a market address
- * is never redirected, so there is no loop. Nothing here needs a setting in
- * Vercel. The build fails if vercel.json or the sitemap drift from this file
+ * (x-vercel-ip-country). Crawlers are redirected
+ * exactly as people are (Pete, 30 Nov 2026: "Keep redirecting everyone,
+ * crawler included"), and a market address is never redirected, so there is
+ * no loop. Nothing here needs a setting in Vercel. The build fails if
+ * vercel.json or the sitemap drift from this file, or if the redirects treat a
+ * crawler differently, move a market address or loop
  * (script/check-prerender-mirrors.ts).
  *
  * EVERY FIGURE IN THE TABLE IS APPROVED BY PETE. The euro build and Whole
