@@ -22,6 +22,7 @@ import { PRERENDER_ROUTES, ROUTE_SEO, hreflangAlternates, pageUrl } from "../cli
 import { DEFAULT_MARKET, MARKETS, inline, type Market } from "../client/src/lib/pricing";
 import { pageFile } from "../vite-plugin-prerender-meta";
 import { countryRedirects, sitemapEntries, type Redirect } from "./market-routing";
+import { checkRouting } from "./check-routing";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -230,9 +231,12 @@ export function checkPrerenderMirrors(distDir = "dist/public"): void {
   }
   for (const r of redirects.filter((x) => x.has)) {
     if (r.statusCode === 301 || r.statusCode === 308 || r.permanent !== false) errors.push(`country redirect ${r.source} must be temporary`);
-    if (!(r.missing ?? []).some((m) => m.key === "user-agent")) errors.push(`country redirect ${r.source} would redirect crawlers`);
     if (/^\/(uk|us|aus|intl)(\/|$)/.test(r.source)) errors.push(`country redirect ${r.source} starts on a market address, which could loop`);
   }
+
+  // Crawlers and people get the same answer, no market address redirects and
+  // nothing loops (script/check-routing.ts).
+  errors.push(...checkRouting(vercel, REPO_ROOT));
 
   // 6. The sitemap lists every page in every market, and nothing else.
   const sitemap = readFileSync(path.join(REPO_ROOT, "client/public/sitemap.xml"), "utf-8");
