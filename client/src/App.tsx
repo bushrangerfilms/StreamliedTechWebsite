@@ -30,7 +30,7 @@ import NotFound from "@/pages/not-found";
 // and the EU), so the router's base is the prefix of the address the page was
 // opened on, and every link stays inside that market. Anything else unmatched
 // is the 404 page.
-const noTrailingSlash = (to: string) => (to.length > 1 ? to.replace(/\/(?=$|[?#])/, "") : to);
+const noTrailingSlash = (to: string) => to.replace(/(.)\/(?=$|[?#])/, "$1");
 
 function Router() {
   return (

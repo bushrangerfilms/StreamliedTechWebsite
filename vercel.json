@@ -134,7 +134,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|ChatGPT-User|Claude-User|Perplexity-User).*"
+          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|Preview|Iframely|ImgProxy|Favicon|ChatGPT-User|Claude-User|Perplexity-User).*"
         }
       ],
       "destination": "/uk",
@@ -153,7 +153,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|ChatGPT-User|Claude-User|Perplexity-User).*"
+          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|Preview|Iframely|ImgProxy|Favicon|ChatGPT-User|Claude-User|Perplexity-User).*"
         }
       ],
       "destination": "/uk/:page",
@@ -172,7 +172,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|ChatGPT-User|Claude-User|Perplexity-User).*"
+          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|Preview|Iframely|ImgProxy|Favicon|ChatGPT-User|Claude-User|Perplexity-User).*"
         }
       ],
       "destination": "/us",
@@ -191,7 +191,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|ChatGPT-User|Claude-User|Perplexity-User).*"
+          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|Preview|Iframely|ImgProxy|Favicon|ChatGPT-User|Claude-User|Perplexity-User).*"
         }
       ],
       "destination": "/us/:page",
@@ -210,7 +210,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|ChatGPT-User|Claude-User|Perplexity-User).*"
+          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|Preview|Iframely|ImgProxy|Favicon|ChatGPT-User|Claude-User|Perplexity-User).*"
         }
       ],
       "destination": "/aus",
@@ -229,7 +229,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|ChatGPT-User|Claude-User|Perplexity-User).*"
+          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|Preview|Iframely|ImgProxy|Favicon|ChatGPT-User|Claude-User|Perplexity-User).*"
         }
       ],
       "destination": "/aus/:page",
@@ -253,7 +253,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|ChatGPT-User|Claude-User|Perplexity-User).*"
+          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|Preview|Iframely|ImgProxy|Favicon|ChatGPT-User|Claude-User|Perplexity-User).*"
         }
       ],
       "destination": "/intl",
@@ -277,7 +277,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|ChatGPT-User|Claude-User|Perplexity-User).*"
+          "value": ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|Preview|Iframely|ImgProxy|Favicon|ChatGPT-User|Claude-User|Perplexity-User).*"
         }
       ],
       "destination": "/intl/:page",

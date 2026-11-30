@@ -29,7 +29,7 @@ export const COUNTRY_HEADER = "x-vercel-ip-country";
 
 /** User agents that are shown exactly the address they ask for. */
 export const CRAWLER_AGENTS =
-  ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|ChatGPT-User|Claude-User|Perplexity-User).*";
+  ".*([Bb]ot|BOT|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|Google-|GoogleOther|Mediapartners-Google|Chrome-Lighthouse|WhatsApp|SkypeUriPreview|Embedly|Preview|Iframely|ImgProxy|Favicon|ChatGPT-User|Claude-User|Perplexity-User).*";
 
 type Condition = { type: "header"; key: string; value: string };
 export type Redirect = {
