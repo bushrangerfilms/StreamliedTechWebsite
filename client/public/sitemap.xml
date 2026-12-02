@@ -76,6 +76,11 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://streamlinedai.tech/eula</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://streamlinedai.tech/intl</loc>
     <lastmod>2026-11-30</lastmod>
     <priority>1.0</priority>
@@ -148,6 +153,11 @@
   <url>
     <loc>https://streamlinedai.tech/intl/terms</loc>
     <lastmod>2026-11-30</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://streamlinedai.tech/intl/eula</loc>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
@@ -226,6 +236,11 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://streamlinedai.tech/uk/eula</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://streamlinedai.tech/us</loc>
     <lastmod>2026-11-30</lastmod>
     <priority>1.0</priority>
@@ -301,6 +316,11 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://streamlinedai.tech/us/eula</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://streamlinedai.tech/aus</loc>
     <lastmod>2026-11-30</lastmod>
     <priority>1.0</priority>
@@ -373,6 +393,11 @@
   <url>
     <loc>https://streamlinedai.tech/aus/terms</loc>
     <lastmod>2026-11-30</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://streamlinedai.tech/aus/eula</loc>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.3</priority>
   </url>
 </urlset>

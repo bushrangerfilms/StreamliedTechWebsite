@@ -238,6 +238,12 @@ export const ROUTE_SEO = {
     description: "The terms that apply to the Streamlined Tech website and to any demo we send you.",
     canonical: "/terms",
   },
+  eula: {
+    path: "/eula",
+    title: "End-User Licence Agreement | Streamlined Tech",
+    description: "The licence that covers the private apps Streamlined Tech builds for its business clients.",
+    canonical: "/eula",
+  },
   notFound: {
     path: "/404",
     title: "Page not found | Streamlined Tech",
@@ -268,4 +274,5 @@ export const PRERENDER_ROUTES: RouteSeo[] = [
   ROUTE_SEO.laboratory,
   ROUTE_SEO.privacy,
   ROUTE_SEO.terms,
+  ROUTE_SEO.eula,
 ];
