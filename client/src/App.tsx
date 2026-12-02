@@ -19,6 +19,7 @@ import EngineeringFirmSoftware from "@/pages/engineering-firm-software";
 import LaboratorySampleCollectionApp from "@/pages/laboratory-sample-collection-app";
 import Privacy from "@/pages/privacy";
 import Terms from "@/pages/terms";
+import Eula from "@/pages/eula";
 import NotFound from "@/pages/not-found";
 
 // The retired addresses (/business, /galway, /contractors, /installers,
@@ -50,6 +51,7 @@ function Router() {
       <Route path="/laboratory-sample-collection-app" component={LaboratorySampleCollectionApp} />
       <Route path="/privacy" component={Privacy} />
       <Route path="/terms" component={Terms} />
+      <Route path="/eula" component={Eula} />
       <Route component={NotFound} />
     </Switch>
   );

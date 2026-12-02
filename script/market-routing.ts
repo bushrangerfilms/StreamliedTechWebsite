@@ -70,7 +70,7 @@ export function expectedRedirects(current: Redirect[]): Redirect[] {
 /** Every address that should be indexed: each page in each market, the default first. */
 export function sitemapEntries(): { url: string; defaultUrl: string; priority: string }[] {
   const priority = (p: string) =>
-    p === "/" ? "1.0" : ["/how-it-works", "/our-work", "/pricing", "/faq"].includes(p) ? "0.8" : p === "/privacy" || p === "/terms" ? "0.3" : p.includes("-") ? "0.7" : "0.6";
+    p === "/" ? "1.0" : ["/how-it-works", "/our-work", "/pricing", "/faq"].includes(p) ? "0.8" : p === "/privacy" || p === "/terms" || p === "/eula" ? "0.3" : p.includes("-") ? "0.7" : "0.6";
   const markets = [DEFAULT_MARKET, ...(Object.keys(MARKETS) as Market[]).filter((m) => m !== DEFAULT_MARKET)];
   return markets.flatMap((market) =>
     PRERENDER_ROUTES.map((r) => ({ url: pageUrl(market, r.path), defaultUrl: pageUrl(DEFAULT_MARKET, r.path), priority: priority(r.path) })),

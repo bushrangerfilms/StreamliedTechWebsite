@@ -134,7 +134,7 @@
       "permanent": false
     },
     {
-      "source": "/:page(how-it-works|our-work|about|contact|industries|pricing|faq|reviews|window-and-door-software|pest-control-app|engineering-firm-software|laboratory-sample-collection-app|privacy|terms)",
+      "source": "/:page(how-it-works|our-work|about|contact|industries|pricing|faq|reviews|window-and-door-software|pest-control-app|engineering-firm-software|laboratory-sample-collection-app|privacy|terms|eula)",
       "has": [
         {
           "type": "header",
@@ -158,7 +158,7 @@
       "permanent": false
     },
     {
-      "source": "/:page(how-it-works|our-work|about|contact|industries|pricing|faq|reviews|window-and-door-software|pest-control-app|engineering-firm-software|laboratory-sample-collection-app|privacy|terms)",
+      "source": "/:page(how-it-works|our-work|about|contact|industries|pricing|faq|reviews|window-and-door-software|pest-control-app|engineering-firm-software|laboratory-sample-collection-app|privacy|terms|eula)",
       "has": [
         {
           "type": "header",
@@ -182,7 +182,7 @@
       "permanent": false
     },
     {
-      "source": "/:page(how-it-works|our-work|about|contact|industries|pricing|faq|reviews|window-and-door-software|pest-control-app|engineering-firm-software|laboratory-sample-collection-app|privacy|terms)",
+      "source": "/:page(how-it-works|our-work|about|contact|industries|pricing|faq|reviews|window-and-door-software|pest-control-app|engineering-firm-software|laboratory-sample-collection-app|privacy|terms|eula)",
       "has": [
         {
           "type": "header",
@@ -213,7 +213,7 @@
       "permanent": false
     },
     {
-      "source": "/:page(how-it-works|our-work|about|contact|industries|pricing|faq|reviews|window-and-door-software|pest-control-app|engineering-firm-software|laboratory-sample-collection-app|privacy|terms)",
+      "source": "/:page(how-it-works|our-work|about|contact|industries|pricing|faq|reviews|window-and-door-software|pest-control-app|engineering-firm-software|laboratory-sample-collection-app|privacy|terms|eula)",
       "has": [
         {
           "type": "header",
