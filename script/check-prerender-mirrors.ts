@@ -50,7 +50,7 @@ const PAGE_COMPONENTS: Record<string, string[]> = {
   "/faq": ["client/src/pages/faq.tsx", SHARED.header, SHARED.faq, SHARED.prices, SHARED.closing],
   "/reviews": ["client/src/pages/reviews.tsx", SHARED.header, SHARED.quotes, SHARED.closing],
   "/our-work": ["client/src/pages/our-work.tsx", SHARED.header, SHARED.closing],
-  "/about": ["client/src/pages/about.tsx", SHARED.header, SHARED.person, SHARED.closing],
+  "/about": ["client/src/pages/about.tsx", SHARED.header, SHARED.prices, SHARED.quotes],
   "/industries": ["client/src/pages/industries.tsx", SHARED.header, SHARED.closing],
   "/window-and-door-software": ["client/src/pages/window-and-door-software.tsx", SHARED.header, SHARED.tradeSections, SHARED.tradeFaq, SHARED.prices, SHARED.closing],
   "/pest-control-app": ["client/src/pages/pest-control-app.tsx", SHARED.header, SHARED.tradeSections, SHARED.tradeFaq, SHARED.prices, SHARED.quotes, SHARED.closing],
