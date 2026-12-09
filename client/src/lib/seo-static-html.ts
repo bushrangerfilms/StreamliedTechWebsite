@@ -341,8 +341,8 @@ ${NAV}
 <p>So far we have built for window and door companies, pest control, engineering firms and laboratories. <a href="/industries">See the industries we build for</a>.</p>
 <h2>How we started, and how it has changed</h2>
 <p>Pete Harris started Streamlined Tech in 2025, after 17 years running video production companies. <span>At first we built software and AI tools for all kinds of businesses. [PETE TO CONFIRM]</span></p>
-<p>The work that made the clearest difference kept being the same thing: a business's own app, built around how it already runs. <span>In 2026 we made that the whole business. [PETE TO CONFIRM]</span></p>
-<p>The way we work came from the same place. Every app now starts with a phone call and a free demo built from that call. It gives you something real to react to within days, and editing is easier than creating.</p>
+<p><span>The work that made the clearest difference kept being the same thing: a business's own app, built around how it already runs. In 2026 we made that the whole business. [PETE TO CONFIRM]</span></p>
+<p>Every app starts with a phone call and a free demo built from that call. It gives you something real to react to within days, and editing is easier than creating.</p>
 <h2>How it works</h2>
 <ol>
 <li><h3>A discovery call.</h3><p>10 to 15 minutes about how a job goes from the first enquiry to the invoice, and where it hurts.</p></li>
@@ -365,7 +365,7 @@ ${NAV}
 <h2>Who's behind it</h2>
 <p>Pete Harris</p>
 <p>Founder, Streamlined Tech</p>
-<p>Pete Harris founded Streamlined Tech and builds the apps. He has run his own companies since 2007, most of that time in video production.</p>
+<p>Pete Harris founded Streamlined Tech and builds the apps. He has run his own companies since 2007.</p>
 <p>His work has covered video production, workplace safety and training, property, farming, pest control and engineering.</p>
 <p>Once an app is live, it has its own dedicated product manager who looks after it day to day.</p>
 <h2>What it costs</h2>

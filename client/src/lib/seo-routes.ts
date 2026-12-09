@@ -182,7 +182,7 @@ export const ROUTE_SEO = {
         },
         identifier: {
           "@type": "PropertyValue",
-          name: "Company registration number (Companies Registration Office, Ireland)",
+          name: "Company registration number",
           value: "805162",
         },
         email: "peter@streamlinedai.tech",

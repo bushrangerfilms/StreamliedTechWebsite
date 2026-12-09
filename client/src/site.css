@@ -414,7 +414,7 @@
 .st-about .st-draft { font-size: 0.92rem; margin-bottom: 1.25rem; }
 @media (min-width: 860px) {
   .st-about__row { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 2.5rem; }
-  .st-about__row > h2 { margin: 0; }
+  .st-about .st-about__row > h2 { margin: 0; }
 }
 .st-about__body { max-width: 44rem; min-width: 0; }
 .st-facts { margin: 1.25rem 0 0; max-width: 40rem; }
@@ -452,6 +452,7 @@
 .st-about__slot { border: 1px dashed var(--st-rule); padding: 0.8rem 1rem; color: var(--st-ink-soft); }
 .st-about__slot p { margin: 0; }
 .st-about__end { padding: 1.5rem 0 2.25rem; }
+.st-about p.st-small { font-size: 0.88rem; }
 @media (max-width: 480px) { .st-facts > div { grid-template-columns: 6.5rem 1fr; gap: 0.75rem; } }
 
 @media (max-width: 480px) {

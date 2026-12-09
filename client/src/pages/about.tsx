@@ -98,10 +98,10 @@ export default function About() {
                 Pete Harris started Streamlined Tech in 2025, after 17 years running video production companies. <span className="st-confirm">At first we built software and AI tools for all kinds of businesses. [PETE TO CONFIRM]</span>
               </p>
               <p>
-                The work that made the clearest difference kept being the same thing: a business's own app, built around how it already runs. <span className="st-confirm">In 2026 we made that the whole business. [PETE TO CONFIRM]</span>
+                <span className="st-confirm">The work that made the clearest difference kept being the same thing: a business's own app, built around how it already runs. In 2026 we made that the whole business. [PETE TO CONFIRM]</span>
               </p>
               <p>
-                The way we work came from the same place. Every app now starts with a phone call and a free demo built from that call. It gives you something real to react to within days, and editing is easier than creating.
+                Every app starts with a phone call and a free demo built from that call. It gives you something real to react to within days, and editing is easier than creating.
               </p>
             </div>
           </div>
@@ -195,7 +195,7 @@ export default function About() {
                 </figure>
                 <div>
                   <p>
-                    Pete Harris founded Streamlined Tech and builds the apps. He has run his own companies since 2007, most of that time in video production.
+                    Pete Harris founded Streamlined Tech and builds the apps. He has run his own companies since 2007.
                   </p>
                   <p>
                     His work has covered video production, workplace safety and training, property, farming, pest control and engineering.
