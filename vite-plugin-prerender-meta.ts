@@ -71,11 +71,11 @@ export function prerenderMetaPlugin(): Plugin {
 }
 
 /**
- * The privacy and terms pages and the About page ship as drafts with
- * [PETE TO CONFIRM] markers so Pete can read them on a preview. They must never reach the live site in
- * that state, so a Vercel production build stops here while a marker or the
- * draft box remains. It lives in this plugin because Vercel builds the site
- * with `vite build`, not `npm run build`. Previews and local builds pass.
+ * The privacy, terms and About pages are checked before a production build.
+ * Any [PETE TO CONFIRM] marker or draft box left in them (the drafts Pete
+ * reads on a preview) stops the build, so a draft never reaches the live site.
+ * It lives in this plugin because Vercel builds the site with `vite build`,
+ * not `npm run build`. Previews and local builds pass.
  */
 function refuseDraftLegalPagesInProduction(): void {
   if (process.env.VERCEL_ENV !== "production") return;

@@ -57,7 +57,7 @@ export function PersonBlock({ lazy = false }: { lazy?: boolean }) {
           Pete Harris founded Streamlined Tech and builds the apps. He has run his own companies since 2007.
         </p>
         <p className="st-narrow">
-          His work has covered video production, workplace safety and training, property, farming, pest control and engineering.
+          His work has covered media production, workplace safety and training, property, farming, pest control and engineering.
         </p>
         <h3 className="st-person__sub">How Streamlined Tech looks after you</h3>
         <ol className="st-stages">
