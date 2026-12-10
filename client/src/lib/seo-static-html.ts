@@ -28,6 +28,7 @@
  */
 
 import { DEFAULT_MARKET, MARKETS, inline } from "./pricing";
+import { FOUNDER_LINKEDIN } from "./seo-routes";
 import { FAQ_ITEMS, FAQ_PRICING_LINK, faqParts } from "./faq";
 import { FAQ_AFTER, FAQ_CHANGE, FAQ_COST, FAQ_TRADE, type TradeKey } from "./trade-faq";
 
@@ -314,7 +315,6 @@ ${CLOSING}
 
   "/about": `
 <main>
-<p>Draft for Pete to check. The highlighted bits need your OK, and the two empty review slots need a client's permission, before this page goes live. A production build refuses this page while any of them is left.</p>
 <h1>About Streamlined Tech</h1>
 <p>We build custom apps for trade and service businesses. Your own app, built around how you already work, with everything in one place.</p>
 ${NAV}
@@ -322,7 +322,7 @@ ${NAV}
 <dt>Company</dt><dd>Streamlined Digital Tech Limited, trading as Streamlined Tech</dd>
 <dt>Founder</dt><dd>Pete Harris</dd>
 <dt>Based in</dt><dd>Galway, Ireland, working with businesses in Ireland and overseas</dd>
-<dt>Started</dt><dd>2025 <span>[PETE TO CONFIRM]</span></dd>
+<dt>Started</dt><dd>2025</dd>
 <dt>What we build</dt><dd>Custom apps for trade and service businesses</dd>
 </dl>
 <h2>What we do</h2>
@@ -338,10 +338,11 @@ ${NAV}
 </ul>
 <p>It can start as one screen for one job and grow from there. We link it to your accounting software rather than replace it: Xero links best, then QuickBooks.</p>
 <p>Once it's built, we host it, support it and keep refining it. For a business that needs more than one app, there is the Whole Business Build: a year of working alongside you and your team on the systems that run the whole business as one connected set.</p>
+<p>Every client gets a backup of their app that they own.</p>
 <p>So far we have built for window and door companies, pest control, engineering firms and laboratories. <a href="/industries">See the industries we build for</a>.</p>
 <h2>How we started, and how it has changed</h2>
-<p>Pete Harris started Streamlined Tech in 2025, after 17 years running video production companies. <span>At first we built software and AI tools for all kinds of businesses. [PETE TO CONFIRM]</span></p>
-<p><span>The work that made the clearest difference kept being the same thing: a business's own app, built around how it already runs. In 2026 we made that the whole business. [PETE TO CONFIRM]</span></p>
+<p>Pete Harris started Streamlined Tech in 2025, after 17 years running media production companies. At first we built software and AI tools for all kinds of businesses.</p>
+<p>The work that made the clearest difference kept being the same thing: a business's own app, built around how it already runs. In 2026 we made that the whole business.</p>
 <p>Every app starts with a phone call and a free demo built from that call. It gives you something real to react to within days, and editing is easier than creating.</p>
 <h2>How it works</h2>
 <ol>
@@ -355,7 +356,7 @@ ${NAV}
 <p><a href="/how-it-works">How it works, step by step</a></p>
 <h2>What we stand for</h2>
 <ul>
-<li><h3>Simple to use.</h3><p>Few clicks, every button named for what it does, and nobody has needed training so far.</p></li>
+<li><h3>Simple to use.</h3><p>As few clicks as possible. Nobody has needed training so far.</p></li>
 <li><h3>Built around how you work.</h3><p>The app fits your business. Your business doesn't have to fit the app.</p></li>
 <li><h3>Straight answers.</h3><p>If an app wouldn't help your business, we'll tell you. Sometimes a simple no-code tool is the right answer, and we'll say so.</p></li>
 <li><h3>The price up front.</h3><p>In writing before anything is built. No charge per user.</p></li>
@@ -366,8 +367,9 @@ ${NAV}
 <p>Pete Harris</p>
 <p>Founder, Streamlined Tech</p>
 <p>Pete Harris founded Streamlined Tech and builds the apps. He has run his own companies since 2007.</p>
-<p>His work has covered video production, workplace safety and training, property, farming, pest control and engineering.</p>
+<p>Pete's experience spans a very broad range of industries: media production, workplace safety and training, property, farming, pest control and engineering.</p>
 <p>Once an app is live, it has its own dedicated product manager who looks after it day to day.</p>
+<p><a href="${FOUNDER_LINKEDIN}">Pete Harris on LinkedIn</a></p>
 <h2>What it costs</h2>
 <h3>One app</h3>
 <dl>
@@ -386,17 +388,10 @@ ${NAV}
 <h2>What our clients say</h2>
 <h3>IPM Enviro</h3>
 <p>The technician scans each numbered unit on an iPad and logs what they found, and the visit report writes itself.</p>
+${IPM_QUOTE}
 <h3>Komplete Engineers</h3>
 <p>Quotes that chase themselves, a new project set up in one tap, and every live project at a glance.</p>
-<blockquote>
-<p>We were working with another company for 12 months and weren't even close to launch.</p>
-<p>Pete contacted us by email, we had a chat, and almost overnight we had a product sample to look at.</p>
-<p>Our client is a multinational pharmaceutical plant and they're very pleased with how professional it looks, but the most important thing is how user friendly it is.</p>
-<p>There's literally no training required for our techs or their people.</p>
-</blockquote>
-<p>Eamonn Kennedy, Director, IPM Enviro</p>
-<p><span>[PETE TO CONFIRM] Review slot 1:</span> kept free for a client review you are collecting. It goes live only once the client has said we can use their words.</p>
-<p><span>[PETE TO CONFIRM] Review slot 2:</span> kept free for a client review you are collecting. It goes live only once the client has said we can use their words.</p>
+${KOMPLETE_QUOTE}
 <p>We only name clients who have said we can. <a href="/reviews">Read what our customers say</a>.</p>
 <h2>Company details</h2>
 <p>Streamlined Tech is a trading name of Streamlined Digital Tech Limited, registered in Ireland, company number 805162.</p>

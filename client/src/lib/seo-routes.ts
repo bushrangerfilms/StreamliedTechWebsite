@@ -4,6 +4,7 @@ import { AREA_SERVED, faqPlainText, type TradeKey } from "./trade-faq";
 
 export const SITE_ORIGIN = "https://streamlinedai.tech";
 export const ORG_ID = `${SITE_ORIGIN}/#organization`;
+export const FOUNDER_LINKEDIN = "https://www.linkedin.com/in/peter-harris-62b05a57/";
 
 const ABOUT_DESCRIPTION =
   "About Streamlined Tech: custom apps for trade and service businesses. How we started, how we work, what we stand for, what it costs, who's behind it and what clients say.";
@@ -174,11 +175,13 @@ export const ROUTE_SEO = {
         logo: `${SITE_ORIGIN}/images/logo-mark.png`,
         description:
           "Custom apps for trade and service businesses. Your own app, built around how you already work, with everything in one place.",
+        foundingDate: "2025",
         founder: {
           "@type": "Person",
           name: "Pete Harris",
           jobTitle: "Founder",
           image: `${SITE_ORIGIN}/images/pete-harris.jpg`,
+          sameAs: [FOUNDER_LINKEDIN],
         },
         identifier: {
           "@type": "PropertyValue",

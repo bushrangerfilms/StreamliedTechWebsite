@@ -445,12 +445,8 @@
 .st-about__figures dd strong { font-family: var(--st-serif); font-weight: 600; color: var(--st-ink); }
 .st-about__clients { display: grid; gap: 1.25rem; margin-bottom: 1.25rem; }
 @media (min-width: 640px) { .st-about__clients { grid-template-columns: 1fr 1fr; } }
-.st-about__client p { color: var(--st-ink-soft); }
+.st-about__client > p { color: var(--st-ink-soft); }
 .st-about .st-quote blockquote { font-size: 0.98rem; }
-.st-about__slots { display: grid; gap: 0.75rem; margin: 1.25rem 0; }
-@media (min-width: 640px) { .st-about__slots { grid-template-columns: 1fr 1fr; } }
-.st-about__slot { border: 1px dashed var(--st-rule); padding: 0.8rem 1rem; color: var(--st-ink-soft); }
-.st-about__slot p { margin: 0; }
 .st-about__end { padding: 1.5rem 0 2.25rem; }
 .st-about p.st-small { font-size: 0.88rem; }
 @media (max-width: 480px) { .st-facts > div { grid-template-columns: 6.5rem 1fr; gap: 0.75rem; } }

@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { useSeo } from "@/hooks/use-seo";
-import { ROUTE_SEO } from "@/lib/seo-routes";
+import { FOUNDER_LINKEDIN, ROUTE_SEO } from "@/lib/seo-routes";
 import { currentPrices } from "@/lib/pricing";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -9,13 +9,19 @@ import { CLIENTS, ClientLogo, Testimonial } from "@/components/testimonial";
 // Copy on this page is mirrored word for word in
 // client/src/lib/seo-static-html.ts ("/about"). Change both together.
 //
-// Rules for this page: only IPM Enviro and Komplete Engineers are named, and
-// only Eamonn Kennedy's approved quote is used. The two review slots stay
-// empty until a client says their words may be used. No phone number. The
-// page ends with one quiet call link instead of the ClosingCall block (Pete's
-// brief site-about-upgrade-1209, 9 Dec 2026). Production builds refuse this
-// page while a confirm marker or the draft box is left
-// (vite-plugin-prerender-meta.ts).
+// Rules for this page: only IPM Enviro and Komplete Engineers are named, with
+// their approved main quotes word for word. No phone number. The page ends
+// with one quiet call link instead of the ClosingCall block (Pete's brief
+// site-about-upgrade-1209, 9 Dec 2026; finished 10 Dec 2026).
+
+// The client reviews shown, in order. To add one: once the client has said
+// their words may be used, put them in components/testimonial.tsx, add a line
+// here and mirror it in lib/seo-static-html.ts ("/about"). The grid takes any
+// number.
+const REVIEWS = [
+  { client: "ipm", quote: "ipmMain" },
+  { client: "komplete", quote: "kompleteMain" },
+] as const;
 
 export default function About() {
   useSeo(ROUTE_SEO.about);
@@ -27,11 +33,6 @@ export default function About() {
       <main className="st-about">
         <section className="st-hero st-hero--page" data-testid="section-hero">
           <div className="st-wrap">
-            <div className="st-draft" data-testid="box-draft">
-              <p>
-                Draft for Pete to check. The highlighted bits need your OK, and the two empty review slots need a client's permission, before this page goes live. A production build refuses this page while any of them is left.
-              </p>
-            </div>
             <h1 data-testid="text-hero-headline">About Streamlined Tech</h1>
             <p className="st-lede">
               We build custom apps for trade and service businesses. Your own app, built around how you already work, with everything in one place.
@@ -51,7 +52,7 @@ export default function About() {
               </div>
               <div>
                 <dt>Started</dt>
-                <dd>2025 <span className="st-confirm">[PETE TO CONFIRM]</span></dd>
+                <dd>2025</dd>
               </div>
               <div>
                 <dt>What we build</dt>
@@ -83,6 +84,7 @@ export default function About() {
               <p>
                 Once it's built, we host it, support it and keep refining it. For a business that needs more than one app, there is the Whole Business Build: a year of working alongside you and your team on the systems that run the whole business as one connected set.
               </p>
+              <p>Every client gets a backup of their app that they own.</p>
               <p>
                 So far we have built for window and door companies, pest control, engineering firms and laboratories. <Link href="/industries">See the industries we build for</Link>.
               </p>
@@ -95,10 +97,10 @@ export default function About() {
             <h2>How we started, and how it has changed</h2>
             <div className="st-about__body">
               <p>
-                Pete Harris started Streamlined Tech in 2025, after 17 years running video production companies. <span className="st-confirm">At first we built software and AI tools for all kinds of businesses. [PETE TO CONFIRM]</span>
+                Pete Harris started Streamlined Tech in 2025, after 17 years running media production companies. At first we built software and AI tools for all kinds of businesses.
               </p>
               <p>
-                <span className="st-confirm">The work that made the clearest difference kept being the same thing: a business's own app, built around how it already runs. In 2026 we made that the whole business. [PETE TO CONFIRM]</span>
+                The work that made the clearest difference kept being the same thing: a business's own app, built around how it already runs. In 2026 we made that the whole business.
               </p>
               <p>
                 Every app starts with a phone call and a free demo built from that call. It gives you something real to react to within days, and editing is easier than creating.
@@ -155,7 +157,7 @@ export default function About() {
               <ul className="st-about__values">
                 <li>
                   <h3>Simple to use.</h3>
-                  <p>Few clicks, every button named for what it does, and nobody has needed training so far.</p>
+                  <p>As few clicks as possible. Nobody has needed training so far.</p>
                 </li>
                 <li>
                   <h3>Built around how you work.</h3>
@@ -198,9 +200,12 @@ export default function About() {
                     Pete Harris founded Streamlined Tech and builds the apps. He has run his own companies since 2007.
                   </p>
                   <p>
-                    His work has covered video production, workplace safety and training, property, farming, pest control and engineering.
+                    Pete's experience spans a very broad range of industries: media production, workplace safety and training, property, farming, pest control and engineering.
                   </p>
                   <p>Once an app is live, it has its own dedicated product manager who looks after it day to day.</p>
+                  <p>
+                    <a href={FOUNDER_LINKEDIN} target="_blank" rel="noopener noreferrer" data-testid="link-founder-linkedin">Pete Harris on LinkedIn</a>
+                  </p>
                 </div>
               </div>
             </div>
@@ -261,29 +266,14 @@ export default function About() {
             <h2>What our clients say</h2>
             <div className="st-about__body">
               <div className="st-about__clients">
-                <div className="st-about__client">
-                  <ClientLogo client="ipm" small />
-                  <h3>IPM Enviro</h3>
-                  <p>{CLIENTS.ipm.line}</p>
-                </div>
-                <div className="st-about__client">
-                  <ClientLogo client="komplete" small />
-                  <h3>Komplete Engineers</h3>
-                  <p>{CLIENTS.komplete.line}</p>
-                </div>
-              </div>
-              <Testimonial quote="ipmMain" />
-              <div className="st-about__slots">
-                <div className="st-about__slot" data-testid="slot-review-1">
-                  <p>
-                    <span className="st-confirm">[PETE TO CONFIRM] Review slot 1:</span> kept free for a client review you are collecting. It goes live only once the client has said we can use their words.
-                  </p>
-                </div>
-                <div className="st-about__slot" data-testid="slot-review-2">
-                  <p>
-                    <span className="st-confirm">[PETE TO CONFIRM] Review slot 2:</span> kept free for a client review you are collecting. It goes live only once the client has said we can use their words.
-                  </p>
-                </div>
+                {REVIEWS.map(({ client, quote }) => (
+                  <div className="st-about__client" key={client}>
+                    <ClientLogo client={client} small />
+                    <h3>{CLIENTS[client].name}</h3>
+                    <p>{CLIENTS[client].line}</p>
+                    <Testimonial quote={quote} />
+                  </div>
+                ))}
               </div>
               <p className="st-small">
                 We only name clients who have said we can. <Link href="/reviews">Read what our customers say</Link>.
