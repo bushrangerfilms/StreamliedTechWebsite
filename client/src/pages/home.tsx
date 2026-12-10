@@ -258,6 +258,7 @@ export default function Home() {
         <section className="st-section" data-testid="section-who-you-deal-with">
           <div className="st-wrap">
             <PersonBlock lazy />
+            <p className="st-more"><Link href="/about" data-testid="link-about">More about Streamlined Tech</Link></p>
           </div>
         </section>
 

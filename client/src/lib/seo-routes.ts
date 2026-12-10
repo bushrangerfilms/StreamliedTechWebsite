@@ -3,6 +3,11 @@ import { faqPlainText as siteFaqPlainText } from "./faq";
 import { AREA_SERVED, faqPlainText, type TradeKey } from "./trade-faq";
 
 export const SITE_ORIGIN = "https://streamlinedai.tech";
+export const ORG_ID = `${SITE_ORIGIN}/#organization`;
+export const FOUNDER_LINKEDIN = "https://www.linkedin.com/in/peter-harris-62b05a57/";
+
+const ABOUT_DESCRIPTION =
+  "About Streamlined Tech: custom apps for trade and service businesses. How we started, how we work, what we stand for, what it costs, who's behind it and what clients say.";
 
 /** A page's full address in a market. */
 export function pageUrl(market: Market, path: string): string {
@@ -144,10 +149,63 @@ export const ROUTE_SEO = {
   },
   about: {
     path: "/about",
-    title: "About | Streamlined Tech",
-    description:
-      "Streamlined Tech builds custom apps for trade and service businesses. Based in Galway, Ireland, working with businesses in Ireland and overseas.",
+    title: "About Streamlined Tech",
+    description: ABOUT_DESCRIPTION,
     canonical: "/about",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "@id": `${SITE_ORIGIN}/about#webpage`,
+        url: `${SITE_ORIGIN}/about`,
+        name: "About Streamlined Tech",
+        description: ABOUT_DESCRIPTION,
+        inLanguage: "en",
+        isPartOf: { "@type": "WebSite", name: "Streamlined Tech", url: `${SITE_ORIGIN}/` },
+        about: { "@id": ORG_ID },
+        mainEntity: { "@id": ORG_ID },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": ORG_ID,
+        name: "Streamlined Tech",
+        legalName: "Streamlined Digital Tech Limited",
+        url: `${SITE_ORIGIN}/`,
+        logo: `${SITE_ORIGIN}/images/logo-mark.png`,
+        description:
+          "Custom apps for trade and service businesses. Your own app, built around how you already work, with everything in one place.",
+        foundingDate: "2025",
+        founder: {
+          "@type": "Person",
+          name: "Pete Harris",
+          jobTitle: "Founder",
+          image: `${SITE_ORIGIN}/images/pete-harris.jpg`,
+          sameAs: [FOUNDER_LINKEDIN],
+        },
+        identifier: {
+          "@type": "PropertyValue",
+          name: "Company registration number",
+          value: "805162",
+        },
+        email: "peter@streamlinedai.tech",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Castleblakeney",
+          addressLocality: "Ballinasloe",
+          addressRegion: "Co. Galway",
+          postalCode: "H53 YA97",
+          addressCountry: "IE",
+        },
+        areaServed: AREA_SERVED.map((name) => ({ "@type": "Country", name })),
+        knowsAbout: [
+          "custom apps for trade and service businesses",
+          "job management",
+          "service reminders",
+          "job sheets",
+        ],
+      },
+    ],
   },
   contact: {
     path: "/contact",

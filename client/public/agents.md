@@ -15,7 +15,7 @@ Streamlined Tech builds custom apps for trade and service businesses, around how
 - /reviews : testimonials from clients who have agreed to be named
 - /our-work : two apps we have built (IPM Enviro and Komplete Engineers)
 - /industries : the kinds of business we have built for so far
-- /about : the company
+- /about : about Streamlined Tech: what we do, history, how we work, pricing, the founder, reviews and company details
 - /contact : the only form: Ask for a call
 - /llms.txt : a short text summary of the site
 - /privacy and /terms

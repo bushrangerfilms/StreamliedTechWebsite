@@ -36,7 +36,7 @@ Full explanation: https://streamlinedai.tech/pricing
 - https://streamlinedai.tech/reviews : what customers say
 - https://streamlinedai.tech/our-work : two of the apps we have built
 - https://streamlinedai.tech/industries : the kinds of business we have built for
-- https://streamlinedai.tech/about : who we are
+- https://streamlinedai.tech/about : about Streamlined Tech: what we do, how we started, how we work, what we stand for, pricing, the founder, client reviews and company details
 - https://streamlinedai.tech/contact : ask for a call
 - https://streamlinedai.tech/agents.md : how an agent can ask for a call or send an enquiry
 - https://streamlinedai.tech/privacy

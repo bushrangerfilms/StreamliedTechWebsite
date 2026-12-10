@@ -71,8 +71,8 @@ export function prerenderMetaPlugin(): Plugin {
 }
 
 /**
- * The privacy and terms pages ship as drafts with [PETE TO CONFIRM] markers
- * so Pete can read them on a preview. They must never reach the live site in
+ * The privacy and terms pages and the About page ship as drafts with
+ * [PETE TO CONFIRM] markers so Pete can read them on a preview. They must never reach the live site in
  * that state, so a Vercel production build stops here while a marker or the
  * draft box remains. It lives in this plugin because Vercel builds the site
  * with `vite build`, not `npm run build`. Previews and local builds pass.
@@ -81,7 +81,7 @@ function refuseDraftLegalPagesInProduction(): void {
   if (process.env.VERCEL_ENV !== "production") return;
   const pagesDir = path.join(import.meta.dirname, "client", "src", "pages");
   const open: string[] = [];
-  for (const page of ["privacy.tsx", "terms.tsx"]) {
+  for (const page of ["privacy.tsx", "terms.tsx", "about.tsx"]) {
     const text = fs.readFileSync(path.join(pagesDir, page), "utf-8");
     const markers = text.split("PETE TO CONFIRM").length - 1;
     const draftBox = text.includes("st-draft");
@@ -91,7 +91,7 @@ function refuseDraftLegalPagesInProduction(): void {
   }
   if (open.length) {
     throw new Error(
-      `[prerender-meta] Production build refused: the legal pages are still drafts.\n  - ${open.join("\n  - ")}\n` +
+      `[prerender-meta] Production build refused: the legal pages or the About page are still drafts.\n  - ${open.join("\n  - ")}\n` +
         "Pete fills each [PETE TO CONFIRM] fact and approves the wording, and the draft box is removed, before go-live.",
     );
   }
@@ -124,10 +124,12 @@ function forMarket(html: string, market: Market, routePath: string): string {
   // each: the cost section, the visible FAQ answer and the same answer in the
   // FAQPage structured data. /pricing carries them in the page and in the
   // description, og:description and twitter:description. /faq carries them in
-  // the cost answer and in its structured data.
+  // the cost answer and in its structured data. /about shows each price once,
+  // in its cost section.
   const expected: Record<string, [number, number, number]> = {
     "/": [1, 1, 1],
     "/how-it-works": [2, 1, 2],
+    "/about": [1, 1, 1],
     "/pricing": [4, 1, 5],
     "/faq": [2, 0, 2],
     "/window-and-door-software": [3, 0, 3],
