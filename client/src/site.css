@@ -411,7 +411,6 @@
 .st-about .st-section h2 { font-size: 1.15rem; line-height: 1.3; margin: 0 0 0.8rem; }
 .st-about p, .st-about li, .st-about dd { font-size: 0.96rem; line-height: 1.55; }
 .st-about h3 { font-size: 0.98rem; line-height: 1.3; margin: 0 0 0.2rem; }
-.st-about .st-draft { font-size: 0.92rem; margin-bottom: 1.25rem; }
 @media (min-width: 860px) {
   .st-about__row { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 2.5rem; }
   .st-about .st-about__row > h2 { margin: 0; }

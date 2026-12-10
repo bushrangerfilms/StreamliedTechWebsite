@@ -74,7 +74,7 @@ const PERSON = `
 <p>Pete Harris</p>
 <p>Founder, Streamlined Tech</p>
 <p>Pete Harris founded Streamlined Tech and builds the apps. He has run his own companies since 2007.</p>
-<p>His work has covered video production, workplace safety and training, property, farming, pest control and engineering.</p>
+<p>His work has covered media production, workplace safety and training, property, farming, pest control and engineering.</p>
 <h3>How Streamlined Tech looks after you</h3>
 <ol>
 <li><h4>A discovery call and a free demo</h4><p>We call you for 10 to 15 minutes. If it looks like a fit, we build a free demo of your own app.</p></li>
