@@ -42,6 +42,7 @@ const SHARED = {
   tradeSections: "client/src/components/trade-sections.tsx",
   tradeFaq: "client/src/lib/trade-faq.ts",
   faq: "client/src/lib/faq.ts",
+  footer: "client/src/components/site-footer.tsx",
 };
 const PAGE_COMPONENTS: Record<string, string[]> = {
   "/": ["client/src/pages/home.tsx", SHARED.header, SHARED.ai, SHARED.pricing, SHARED.prices, SHARED.quotes, SHARED.person, SHARED.closing],
@@ -53,6 +54,7 @@ const PAGE_COMPONENTS: Record<string, string[]> = {
   "/about": ["client/src/pages/about.tsx", SHARED.header, SHARED.prices, SHARED.quotes],
   "/industries": ["client/src/pages/industries.tsx", SHARED.header, SHARED.closing],
   "/window-and-door-software": ["client/src/pages/window-and-door-software.tsx", SHARED.header, SHARED.tradeSections, SHARED.tradeFaq, SHARED.prices, SHARED.closing],
+  "/made-to-order-windows-joinery": ["client/src/pages/made-to-order-windows-joinery.tsx", SHARED.header, SHARED.tradeSections, SHARED.tradeFaq, SHARED.prices, SHARED.closing],
   "/pest-control-app": ["client/src/pages/pest-control-app.tsx", SHARED.header, SHARED.tradeSections, SHARED.tradeFaq, SHARED.prices, SHARED.quotes, SHARED.closing],
   "/engineering-firm-software": ["client/src/pages/engineering-firm-software.tsx", SHARED.header, SHARED.tradeSections, SHARED.tradeFaq, SHARED.prices, SHARED.quotes, SHARED.closing],
   "/laboratory-sample-collection-app": ["client/src/pages/laboratory-sample-collection-app.tsx", SHARED.header, SHARED.tradeSections, SHARED.tradeFaq, SHARED.prices, SHARED.closing],
@@ -78,7 +80,7 @@ const RETIRED: [string, string][] = [
 ];
 
 /** The trade pages: each shows the build price (never the whole-business one). */
-const TRADE_PAGES = ["/window-and-door-software", "/pest-control-app", "/engineering-firm-software", "/laboratory-sample-collection-app"];
+const TRADE_PAGES = ["/window-and-door-software", "/made-to-order-windows-joinery", "/pest-control-app", "/engineering-firm-software", "/laboratory-sample-collection-app"];
 
 const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
 
@@ -120,7 +122,7 @@ export function checkPrerenderMirrors(distDir = "dist/public"): void {
     }
 
     const pageSource = normalisedComponentSource(componentRel);
-    const source = componentRels.map(normalisedComponentSource).join(" ");
+    const source = [...componentRels, SHARED.footer].map(normalisedComponentSource).join(" ");
     const h1s = componentH1s(pageSource);
     if (!h1s.length) {
       errors.push(`${routePath}: no <h1> text found in ${componentRel}`);

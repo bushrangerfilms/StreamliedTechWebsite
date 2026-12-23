@@ -37,15 +37,18 @@
       "may_name_client": false,
       "testimonial": "none",
       "evidence": "A sample collection app built for a laboratory and in field testing: customers mark samples ready, the driver sees pickups on a map in driving order. Say 'we have built', never 'in use at'."
-    }
-  ],
-  "held": [
+    },
     {
+      "id": "made_to_order_windows_joinery",
       "trade": "Made-to-order windows and joinery",
-      "status": "held, needs Pete",
-      "why": "One client only; a page would point at one firm. Add only when Pete says so."
+      "page": "/made-to-order-windows-joinery",
+      "status": "built",
+      "may_name_client": false,
+      "testimonial": "none",
+      "evidence": "One client app built for a made-to-order windows and joinery business (surveying, custom specs, workshop tracking, fitting schedules, quotes and invoices). Pete approved the page on 23 Dec 2026. Keep it strictly generic: never name the client, its town or anything specific to it, and use no client photos."
     }
   ],
+  "held": [],
   "never_propose": [
     "engineering workshops",
     "vehicle or machinery workshops",

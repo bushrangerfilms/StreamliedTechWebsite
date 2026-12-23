@@ -58,6 +58,14 @@ const WHO = [
   { icon: HardHat, text: "Other trades and service businesses" },
 ];
 
+const TRADE_LINKS = [
+  { href: "/window-and-door-software", text: "Window and door installer software" },
+  { href: "/made-to-order-windows-joinery", text: "Made-to-order windows and joinery software" },
+  { href: "/pest-control-app", text: "Pest control app" },
+  { href: "/engineering-firm-software", text: "Engineering firm software" },
+  { href: "/laboratory-sample-collection-app", text: "Laboratory sample collection app" },
+];
+
 const ON_THE_BOARD = [
   { icon: KanbanSquare, text: "Every job from enquiry to invoice" },
   { icon: Route, text: "Who is going where tomorrow" },
@@ -145,6 +153,14 @@ export default function Home() {
                 <li key={item.text}>
                   <item.icon strokeWidth={1.5} aria-hidden="true" />
                   {item.text}
+                </li>
+              ))}
+            </ul>
+            <p className="st-kicker">Apps we have built, by trade</p>
+            <ul className="st-chips">
+              {TRADE_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href}>{item.text}</Link>
                 </li>
               ))}
             </ul>

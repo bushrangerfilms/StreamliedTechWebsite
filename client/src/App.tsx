@@ -15,6 +15,7 @@ import Faq from "@/pages/faq";
 import Reviews from "@/pages/reviews";
 import WindowAndDoorSoftware from "@/pages/window-and-door-software";
 import PestControlApp from "@/pages/pest-control-app";
+import MadeToOrderWindowsJoinery from "@/pages/made-to-order-windows-joinery";
 import EngineeringFirmSoftware from "@/pages/engineering-firm-software";
 import LaboratorySampleCollectionApp from "@/pages/laboratory-sample-collection-app";
 import Privacy from "@/pages/privacy";
@@ -46,6 +47,7 @@ function Router() {
       <Route path="/faq" component={Faq} />
       <Route path="/reviews" component={Reviews} />
       <Route path="/window-and-door-software" component={WindowAndDoorSoftware} />
+      <Route path="/made-to-order-windows-joinery" component={MadeToOrderWindowsJoinery} />
       <Route path="/pest-control-app" component={PestControlApp} />
       <Route path="/engineering-firm-software" component={EngineeringFirmSoftware} />
       <Route path="/laboratory-sample-collection-app" component={LaboratorySampleCollectionApp} />

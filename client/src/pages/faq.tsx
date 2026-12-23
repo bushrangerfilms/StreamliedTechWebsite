@@ -46,6 +46,9 @@ export default function Faq() {
                 </div>
               ))}
             </dl>
+            <p>
+              Want to see what we have built? See the <Link href="/industries">industries we build custom apps for</Link>, including <Link href="/window-and-door-software">software for window and door companies</Link>.
+            </p>
           </div>
         </section>
 

@@ -45,6 +45,32 @@ const NAV = `
 <a href="/contact">Contact</a>
 </nav>`;
 
+// The shared footer's links (client/src/components/site-footer.tsx), so crawlers
+// that never run JavaScript find every main page and every trade page from any
+// page. Same labels, same order as the rendered footer.
+const FOOTER = `
+<footer>
+<ul>
+<li><a href="/how-it-works">How it works</a></li>
+<li><a href="/pricing">Pricing</a></li>
+<li><a href="/faq">FAQ</a></li>
+<li><a href="/our-work">Our work</a></li>
+<li><a href="/reviews">Reviews</a></li>
+<li><a href="/industries">Industries</a></li>
+<li><a href="/about">About</a></li>
+<li><a href="/contact">Contact</a></li>
+<li><a href="/privacy">Privacy</a></li>
+<li><a href="/terms">Terms</a></li>
+</ul>
+<ul>
+<li><a href="/window-and-door-software">Window and door software</a></li>
+<li><a href="/made-to-order-windows-joinery">Made-to-order windows and joinery software</a></li>
+<li><a href="/pest-control-app">Pest control app</a></li>
+<li><a href="/engineering-firm-software">Engineering firm software</a></li>
+<li><a href="/laboratory-sample-collection-app">Laboratory sample collection app</a></li>
+</ul>
+</footer>`;
+
 const PRICING = `
 <h3>A custom app for your business</h3>
 <p>${MARKETS[DEFAULT_MARKET].build}</p>
@@ -148,7 +174,7 @@ function tradeFaq(trade: TradeKey): string {
 <p><a href="/faq">More questions, answered plainly</a>.</p>`;
 }
 
-export const STATIC_HTML: Record<string, string> = {
+const PAGE_MIRRORS: Record<string, string> = {
   "/": `
 <main>
 <h1>Custom apps for trade and service businesses.</h1>
@@ -171,6 +197,14 @@ ${AI_CHANGE}
 <li>Home service firms with repeat visits</li>
 <li>Windows and doors firms</li>
 <li>Other trades and service businesses</li>
+</ul>
+<p>Apps we have built, by trade</p>
+<ul>
+<li><a href="/window-and-door-software">Window and door installer software</a></li>
+<li><a href="/made-to-order-windows-joinery">Made-to-order windows and joinery software</a></li>
+<li><a href="/pest-control-app">Pest control app</a></li>
+<li><a href="/engineering-firm-software">Engineering firm software</a></li>
+<li><a href="/laboratory-sample-collection-app">Laboratory sample collection app</a></li>
 </ul>
 <p>See the <a href="/industries">industries we build custom apps for</a>.</p>
 <h2>What goes on your board</h2>
@@ -307,7 +341,7 @@ ${NAV}
 <li>A new project set up in one tap</li>
 <li>Every live project at a glance</li>
 </ul>
-<p>Read more about our <a href="/pest-control-app">job management app for pest control companies</a> and our <a href="/engineering-firm-software">project software for engineering firms</a>.</p>
+<p>Read more about our <a href="/pest-control-app">job management app for pest control companies</a> and our <a href="/engineering-firm-software">project software for engineering firms</a>. See all the <a href="/industries">industries we build custom apps for</a>.</p>
 <p><a href="/reviews">Read what our customers say.</a></p>
 <p>We only name clients who have said we can. Their apps are their own, so we don't show screenshots of them here.</p>
 ${CLOSING}
@@ -424,12 +458,17 @@ ${NAV}
 ${NAV}
 <h2><a href="/window-and-door-software">Software for window and door companies</a></h2>
 <p>Every job from the first call to the final invoice, with measuring, fitting and what the van loads.</p>
+<h2><a href="/made-to-order-windows-joinery">Software for made-to-order windows and joinery</a></h2>
+<p>Every job from the first survey to the final invoice, with custom specs, the workshop and fitting.</p>
 <h2><a href="/pest-control-app">Job management app for pest control companies</a></h2>
 <p>The technician scans each numbered unit, logs what they found, and the visit report writes itself.</p>
 <h2><a href="/engineering-firm-software">Project software for engineering firms</a></h2>
 <p>Quotes that chase themselves, a new project set up in one tap, and every live project at a glance.</p>
 <h2><a href="/laboratory-sample-collection-app">Sample collection app for laboratories</a></h2>
 <p>Customers mark samples ready and the driver sees the pickups on a map in driving order.</p>
+<h2>Other trades and service businesses</h2>
+<p>Tell us how a job runs in your business, from the first enquiry to the final invoice. If an app would help, we will say so, and if it would not, we will say that too.</p>
+<p><a href="/how-it-works">See how it works</a>, or <a href="/contact">ask for a call</a>.</p>
 ${CLOSING}
 </main>`,
 
@@ -449,6 +488,7 @@ ${PRICING}
 <p>A 50% deposit starts the build. You pay the second half once it is working on your own jobs.</p>
 <p><a href="/how-it-works">How it works, step by step</a></p>
 <p><a href="/faq">Questions people ask</a></p>
+<p>Not sure it fits your business? See the <a href="/industries">industries we build custom apps for</a>.</p>
 ${CLOSING}
 </main>`,
 
@@ -473,6 +513,7 @@ ${FAQ_ITEMS.map(
       .join("")}</dd>`,
 ).join("\n")}
 </dl>
+<p>Want to see what we have built? See the <a href="/industries">industries we build custom apps for</a>, including <a href="/window-and-door-software">software for window and door companies</a>.</p>
 ${CLOSING}
 </main>`,
 
@@ -511,6 +552,31 @@ ${TRADE_CHANGE}
 ${TRADE_COST}
 ${tradeFaq("windowDoor")}
 <p>We have also built a <a href="/pest-control-app">job management app for pest control companies</a>. See all the <a href="/industries">industries we build custom apps for</a>.</p>
+${CLOSING}
+</main>`,
+
+  "/made-to-order-windows-joinery": `
+<main>
+<h1>Software for made-to-order windows and joinery</h1>
+<p>If your made-to-order windows and joinery business runs on notebooks, a spreadsheet and a lot of phone calls, we can build you one app for all of it.</p>
+<p>Every job from the first survey to the final invoice, what each custom spec needs, and who is fitting where tomorrow.</p>
+<p>It is built around how your workshop already works, so you don't have to bend to someone else's software.</p>
+${NAV}
+<h2>What goes on your board</h2>
+<p>We have built an app for a made-to-order windows and joinery business. This is the kind of thing that goes on the board.</p>
+<h3>Surveys and custom specs</h3>
+<p>The survey details and the custom spec for each job are kept on that job, so the workshop works from what was agreed.</p>
+<h3>Where every job is</h3>
+<p>Every job sits on one board, from the first enquiry to fitted. You can see what is waiting on a quote, what is in the workshop and what is booked for fitting.</p>
+<h3>Fitting schedules</h3>
+<p>Fitting sits on a calendar, so you can see who is fitting where tomorrow.</p>
+<p>The sample screens on this page come from apps for other kinds of business. They show the sort of screen we mean. Yours is built around your own jobs and specs.</p>
+<h3>Quotes and invoices</h3>
+<p>Quotes and invoices come from the same job, and you can see the profit on each finished job.</p>
+${TRADE_CHANGE}
+${TRADE_COST}
+${tradeFaq("madeToOrder")}
+<p>We have also built <a href="/window-and-door-software">software for window and door companies</a>. See all the <a href="/industries">industries we build custom apps for</a>.</p>
 ${CLOSING}
 </main>`,
 
@@ -605,3 +671,8 @@ ${CLOSING}
 ${NAV}
 </main>`,
 };
+
+/** Every mirror, with the shared footer links after its main content. */
+export const STATIC_HTML: Record<string, string> = Object.fromEntries(
+  Object.entries(PAGE_MIRRORS).map(([route, html]) => [route, `${html}${FOOTER}`]),
+);

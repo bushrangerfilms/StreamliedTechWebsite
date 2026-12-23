@@ -62,6 +62,9 @@ export default function Pricing() {
             <p>
               <Link href="/faq" data-testid="link-faq">Questions people ask</Link>
             </p>
+            <p>
+              Not sure it fits your business? See the <Link href="/industries">industries we build custom apps for</Link>.
+            </p>
           </div>
         </section>
 

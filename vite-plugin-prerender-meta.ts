@@ -133,6 +133,7 @@ function forMarket(html: string, market: Market, routePath: string): string {
     "/pricing": [4, 1, 5],
     "/faq": [2, 0, 2],
     "/window-and-door-software": [3, 0, 3],
+    "/made-to-order-windows-joinery": [3, 0, 3],
     "/pest-control-app": [3, 0, 3],
     "/engineering-firm-software": [3, 0, 3],
     "/laboratory-sample-collection-app": [3, 0, 3],

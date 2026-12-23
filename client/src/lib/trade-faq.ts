@@ -13,7 +13,7 @@
  * 2026-11-18-seo-trade-pages.md, section 3.4). Add nothing without a source.
  */
 
-export type TradeKey = "windowDoor" | "pestControl" | "engineering" | "laboratory";
+export type TradeKey = "windowDoor" | "pestControl" | "engineering" | "laboratory" | "madeToOrder";
 
 /** The countries in the shared structured data (client/index.html). */
 export const AREA_SERVED = ["Ireland", "United Kingdom", "United States", "Australia"];
@@ -54,6 +54,10 @@ export const FAQ_TRADE: Record<TradeKey, { q: string; a: string }> = {
   laboratory: {
     q: "Do customers need a password?",
     a: "No. They sign in with a code sent to their email.",
+  },
+  madeToOrder: {
+    q: "Can it handle a different spec on every job?",
+    a: "Yes. Each job carries its own custom spec, and the workshop works from it.",
   },
 };
 
