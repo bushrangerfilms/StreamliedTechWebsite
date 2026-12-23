@@ -85,7 +85,7 @@ export default function OurWork() {
               </div>
             </div>
             <p style={{ marginTop: "1.75rem" }}>
-              Read more about our <Link href="/pest-control-app">job management app for pest control companies</Link> and our <Link href="/engineering-firm-software">project software for engineering firms</Link>.
+              Read more about our <Link href="/pest-control-app">job management app for pest control companies</Link> and our <Link href="/engineering-firm-software">project software for engineering firms</Link>. See all the <Link href="/industries">industries we build custom apps for</Link>.
             </p>
             <p>
               <Link href="/reviews" data-testid="link-reviews">Read what our customers say.</Link>

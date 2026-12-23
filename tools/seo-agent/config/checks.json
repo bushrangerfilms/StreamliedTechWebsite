@@ -17,6 +17,7 @@
       "/faq",
       "/reviews",
       "/window-and-door-software",
+      "/made-to-order-windows-joinery",
       "/pest-control-app",
       "/engineering-firm-software",
       "/laboratory-sample-collection-app",
@@ -50,6 +51,7 @@
       "/faq": "client/src/pages/faq.tsx",
       "/reviews": "client/src/pages/reviews.tsx",
       "/window-and-door-software": "client/src/pages/window-and-door-software.tsx",
+      "/made-to-order-windows-joinery": "client/src/pages/made-to-order-windows-joinery.tsx",
       "/pest-control-app": "client/src/pages/pest-control-app.tsx",
       "/engineering-firm-software": "client/src/pages/engineering-firm-software.tsx",
       "/laboratory-sample-collection-app": "client/src/pages/laboratory-sample-collection-app.tsx"
@@ -57,6 +59,7 @@
     "_aliases_note": "Empty on purpose. /galway is a 301 to / in vercel.json and stays that way.",
     "trade_pages": [
       "/window-and-door-software",
+      "/made-to-order-windows-joinery",
       "/pest-control-app",
       "/engineering-firm-software",
       "/laboratory-sample-collection-app"
@@ -357,6 +360,7 @@
     "no_testimonial_routes": [
       "/industries",
       "/window-and-door-software",
+      "/made-to-order-windows-joinery",
       "/laboratory-sample-collection-app"
     ],
     "price_pattern": "(€|£|A\\$|\\$)\\s?\\d[\\d,]*",

@@ -17,6 +17,11 @@ const TRADES = [
     line: "Every job from the first call to the final invoice, with measuring, fitting and what the van loads.",
   },
   {
+    href: "/made-to-order-windows-joinery",
+    title: "Software for made-to-order windows and joinery",
+    line: "Every job from the first survey to the final invoice, with custom specs, the workshop and fitting.",
+  },
+  {
     href: "/pest-control-app",
     title: "Job management app for pest control companies",
     line: "The technician scans each numbered unit, logs what they found, and the visit report writes itself.",
@@ -62,6 +67,18 @@ export default function Industries() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="st-section st-section--tint" data-testid="section-other">
+          <div className="st-wrap st-narrow">
+            <h2>Other trades and service businesses</h2>
+            <p>
+              Tell us how a job runs in your business, from the first enquiry to the final invoice. If an app would help, we will say so, and if it would not, we will say that too.
+            </p>
+            <p>
+              <Link href="/how-it-works">See how it works</Link>, or <Link href="/contact">ask for a call</Link>.
+            </p>
           </div>
         </section>
 

@@ -120,6 +120,8 @@ const TRADE_DESCRIPTIONS = {
     "An app where technicians scan each unit, log what they find and the visit report writes itself. Built around how your pest control company already works.",
   engineering:
     "Quotes that chase themselves, projects set up in one tap and every live project at a glance. Built around how your engineering firm already works.",
+  madeToOrder:
+    "One app for your surveys, custom specs, workshop and fitting, built around how your made-to-order windows and joinery business already runs. Free demo first if it looks like a fit.",
   laboratory:
     "Customers mark samples ready and drivers see the pickups on a map in driving order. A sample collection app built around how your laboratory already works.",
 };
@@ -218,7 +220,7 @@ export const ROUTE_SEO = {
     path: "/industries",
     title: "Industries We Build Custom Apps For | Streamlined Tech",
     description:
-      "The kinds of business we have built custom apps for: window and door companies, pest control, engineering firms and laboratories.",
+      "The kinds of business we have built custom apps for: window and door companies, made-to-order windows and joinery, pest control, engineering firms and laboratories.",
     canonical: "/industries",
   },
   pricing: {
@@ -283,6 +285,13 @@ export const ROUTE_SEO = {
     canonical: "/laboratory-sample-collection-app",
     jsonLd: tradeJsonLd("laboratory", "Sample collection app for laboratories", "Sample collection app for laboratories", TRADE_DESCRIPTIONS.laboratory),
   },
+  madeToOrder: {
+    path: "/made-to-order-windows-joinery",
+    title: "Software for Made-to-Order Windows and Joinery | Streamlined Tech",
+    description: TRADE_DESCRIPTIONS.madeToOrder,
+    canonical: "/made-to-order-windows-joinery",
+    jsonLd: tradeJsonLd("madeToOrder", "Software for made-to-order windows and joinery", "Software for made-to-order windows and joinery", TRADE_DESCRIPTIONS.madeToOrder),
+  },
   privacy: {
     path: "/privacy",
     title: "Privacy Policy | Streamlined Tech",
@@ -330,6 +339,7 @@ export const PRERENDER_ROUTES: RouteSeo[] = [
   ROUTE_SEO.pestControl,
   ROUTE_SEO.engineering,
   ROUTE_SEO.laboratory,
+  ROUTE_SEO.madeToOrder,
   ROUTE_SEO.privacy,
   ROUTE_SEO.terms,
   ROUTE_SEO.eula,

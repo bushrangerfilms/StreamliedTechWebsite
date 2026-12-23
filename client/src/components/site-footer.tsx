@@ -14,6 +14,17 @@ const FOOTER_LINKS = [
   { href: "/terms", label: "Terms" },
 ];
 
+// The trade pages, linked from every page so crawlers that never run
+// JavaScript find them. Mirrored word for word in client/src/lib/seo-static-html.ts
+// (FOOTER). Change both together: the build fails if they drift.
+const TRADE_LINKS = [
+  { href: "/window-and-door-software", label: "Window and door software" },
+  { href: "/made-to-order-windows-joinery", label: "Made-to-order windows and joinery software" },
+  { href: "/pest-control-app", label: "Pest control app" },
+  { href: "/engineering-firm-software", label: "Engineering firm software" },
+  { href: "/laboratory-sample-collection-app", label: "Laboratory sample collection app" },
+];
+
 /** Shared footer: the site map, the five social accounts and the company line. */
 export function SiteFooter() {
   return (
@@ -47,6 +58,13 @@ export function SiteFooter() {
           </div>
           <ul className="st-footer__links">
             {FOOTER_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href}>{link.label}</Link>
+              </li>
+            ))}
+          </ul>
+          <ul className="st-footer__links" aria-label="Apps we build by trade">
+            {TRADE_LINKS.map((link) => (
               <li key={link.href}>
                 <Link href={link.href}>{link.label}</Link>
               </li>
