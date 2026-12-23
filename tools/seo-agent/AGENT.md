@@ -55,7 +55,7 @@ already work, with everything in one place." The only channels are SEO and cold 
   run things and we'll build you a free demo."), `/how-it-works` (title "How It Works | Streamlined Tech",
   H1 "How it works"), `/our-work`, `/about`, `/contact` (the "Ask for a call" form), `/privacy`, `/terms`,
   and since 18 Nov 2026 the hub `/industries` and four trade pages: `/window-and-door-software`,
-  `/pest-control-app`, `/engineering-firm-software`, `/laboratory-sample-collection-app`. Three more were
+  `/pest-control-app`, `/engineering-firm-software`, `/laboratory-sample-collection-app`. A fifth trade page, `/made-to-order-windows-joinery`, was added on 23 Dec 2026 (Pete approved; generic, no client named). Three more were
   added on 22 Nov 2026: `/pricing` (title "Pricing | Custom App Cost for Trade Businesses | Streamlined Tech",
   H1 "Pricing"; the two price cards plus the monthly fee and how payment works), `/faq` (title "FAQ |
   Custom Apps for Trade and Service Businesses..." as in `seo-routes.ts`; H1 "Questions people ask";

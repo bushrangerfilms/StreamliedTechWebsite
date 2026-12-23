@@ -567,12 +567,12 @@ ${NAV}
 <h3>Surveys and custom specs</h3>
 <p>The survey details and the custom spec for each job are kept on that job, so the workshop works from what was agreed.</p>
 <h3>Where every job is</h3>
-<p>Every job sits on one board, from the first enquiry to fitted. You can see what is waiting on a quote, what is in the workshop and what is booked for fitting.</p>
+<p>Every job sits on one board, from the first enquiry to fitted. You can see what is in the workshop and what is booked for fitting.</p>
 <h3>Fitting schedules</h3>
 <p>Fitting sits on a calendar, so you can see who is fitting where tomorrow.</p>
 <p>The sample screens on this page come from apps for other kinds of business. They show the sort of screen we mean. Yours is built around your own jobs and specs.</p>
 <h3>Quotes and invoices</h3>
-<p>Quotes and invoices come from the same job, and you can see the profit on each finished job.</p>
+<p>Quotes and invoices come from the same job.</p>
 ${TRADE_CHANGE}
 ${TRADE_COST}
 ${tradeFaq("madeToOrder")}

@@ -57,7 +57,7 @@ export default function MadeToOrderWindowsJoinery() {
                 </p>
                 <h3>Where every job is</h3>
                 <p>
-                  Every job sits on one board, from the first enquiry to fitted. You can see what is waiting on a quote, what is in the workshop and what is booked for fitting.
+                  Every job sits on one board, from the first enquiry to fitted. You can see what is in the workshop and what is booked for fitting.
                 </p>
               </div>
               <ScreenShot screen="jobBoard" />
@@ -78,7 +78,7 @@ export default function MadeToOrderWindowsJoinery() {
               <div>
                 <h3>Quotes and invoices</h3>
                 <p>
-                  Quotes and invoices come from the same job, and you can see the profit on each finished job.
+                  Quotes and invoices come from the same job.
                 </p>
               </div>
               <ScreenShot screen="invoices" />
